@@ -84,6 +84,10 @@ const routes = [
         path:'chat',
         name:'AI聊天',
         component:()=>import('../views/chat/index.vue')
+      },{
+        path:'dashboard',
+        name:'数据看板',
+        component:()=>import('../views/dashboard/index.vue')
       }
 
     ]
