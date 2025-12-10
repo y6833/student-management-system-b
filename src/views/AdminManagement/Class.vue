@@ -28,7 +28,7 @@
                 :key="index"
                 :label="item"
                 :value="item"
-              ></el-option>
+              />
             </el-select>
           </div>
 
@@ -39,7 +39,7 @@
                 :key="index"
                 :label="item"
                 :value="item"
-              ></el-option>
+              />
             </el-select>
           </div>
           <el-input
@@ -47,7 +47,7 @@
             v-model="searchContent[index]"
             :placeholder="check"
             suffix-icon="el-icon-search"
-          ></el-input>
+          />
         </div>
 
         <el-button
@@ -55,7 +55,7 @@
           style="margin-left: 5px"
           @click="handleSearch"
           :disabled="!authority.includes(4)"
-          >搜索</el-button
+        >搜索</el-button
         >
         <el-button type="warning" @click="reset">重置</el-button>
       </div>
@@ -66,7 +66,7 @@
           type="primary"
           @click="addclassFunc"
           :disabled="!authority.includes(1)"
-          >新增 <i class="el-icon-circle-plus-outline"></i
+        >新增 <i class="el-icon-circle-plus-outline"></i
         ></el-button>
         <el-popconfirm
           style="margin: 0 10px"
@@ -81,7 +81,7 @@
             type="danger"
             slot="reference"
             :disabled="!authority.includes(2)"
-            >批量删除 <i class="el-icon-remove-outline"></i
+          >批量删除 <i class="el-icon-remove-outline"></i
           ></el-button>
         </el-popconfirm>
 
@@ -97,7 +97,7 @@
             type="primary"
             style="margin-right: 5px"
             :disabled="!authority.includes(5)"
-            >导入 <i class="el-icon-upload"></i
+          >导入 <i class="el-icon-upload"></i
           ></el-button>
         </el-upload>
 
@@ -105,7 +105,7 @@
           type="primary"
           @click="exportBtn"
           :disabled="!authority.includes(6)"
-          >导出 <i class="el-icon-download"></i
+        >导出 <i class="el-icon-download"></i
         ></el-button>
       </div>
     </div>
@@ -118,35 +118,29 @@
       stripe
       @selection-change="handleSelectionChange"
     >
-      <el-table-column type="selection" width="55"> </el-table-column>
+      <el-table-column type="selection" width="55"/>
       <el-table-column
         prop="classId"
         label="班级ID"
         width="140"
-      ></el-table-column>
+      />
       <el-table-column
         prop="className"
         label="班级名称"
         width="100"
-      ></el-table-column>
-      <el-table-column prop="gradeId" label="年级" width="80">
-      </el-table-column>
+      />
+      <el-table-column prop="gradeId" label="年级" width="80"/>
       <el-table-column prop="level" label="等级" width="80">
         <template slot-scope="scope">
-        {{ levelList[scope.row.level] }}
-      </template>
+          {{ levelList[scope.row.level] }}
+        </template>
       </el-table-column>
-      <el-table-column prop="majorId" label="专业" width="160">
-      </el-table-column>
-      <el-table-column prop="headTeacherId" label="班主任ID" width="100">
-      </el-table-column>
-      <el-table-column prop="teacherName" label="班主任名称" width="160">
-      </el-table-column>
-      <el-table-column prop="email" label="邮箱" width="200"> </el-table-column>
-      <el-table-column prop="phone" label="手机号" width="140">
-      </el-table-column>
-      <el-table-column prop="address" label="地址" width="200">
-      </el-table-column>
+      <el-table-column prop="majorId" label="专业" width="160"/>
+      <el-table-column prop="headTeacherId" label="班主任ID" width="100"/>
+      <el-table-column prop="teacherName" label="班主任名称" width="160"/>
+      <el-table-column prop="email" label="邮箱" width="200"/>
+      <el-table-column prop="phone" label="手机号" width="140"/>
+      <el-table-column prop="address" label="地址" width="200"/>
       <el-table-column label="操作">
         <template slot-scope="scope">
           <el-button
@@ -154,7 +148,7 @@
             size="mini"
             @click="updataclassfunc(scope.row)"
             :disabled="!authority.includes(3)"
-            >编辑</el-button
+          >编辑</el-button
           >
           <!-- <el-button type="primary" icon="el-icon-edit" @click="updataclassfunc(scope.row)" circle></el-button> -->
           <el-popconfirm
@@ -171,7 +165,7 @@
               size="mini"
               slot="reference"
               :disabled="!authority.includes(2)"
-              >删除</el-button
+            >删除</el-button
             >
             <!-- <el-button type="danger" slot="reference" icon="el-icon-delete" circle></el-button> -->
           </el-popconfirm>
@@ -189,8 +183,7 @@
         :page-size="pageSize"
         layout="total, sizes, prev, pager, next, jumper"
         :total="total"
-      >
-      </el-pagination>
+      />
     </div>
 
     <!-- 新增表单 -->
@@ -201,13 +194,13 @@
           <el-input
             v-model="classform.classId"
             placeholder="请输入班级ID"
-          ></el-input>
+          />
         </el-form-item>
         <el-form-item label="班级名称">
           <el-input
             v-model="classform.className"
             placeholder="请输入班级名称"
-          ></el-input>
+          />
         </el-form-item>
 
         <el-form-item label="班主任ID">
@@ -222,7 +215,7 @@
               :label="item"
               :value="item"
               :default-value="classform.headTeacherId"
-            ></el-option>
+            />
           </el-select>
         </el-form-item>
         <el-form-item label="教师姓名">
@@ -241,7 +234,7 @@
               :label="item"
               :value="item"
               :default-value="classform.gradeId"
-            ></el-option>
+            />
           </el-select>
         </el-form-item>
 
@@ -253,7 +246,7 @@
               :label="item"
               :value="item"
               :default-value="classform.majorId"
-            ></el-option>
+            />
           </el-select>
         </el-form-item>
       </el-form>
@@ -271,13 +264,13 @@
             v-model="classform.classId"
             placeholder="请输入学号"
             disabled
-          ></el-input>
+          />
         </el-form-item>
         <el-form-item label="班级名称">
           <el-input
             v-model="classform.className"
             placeholder="请输入班级名称"
-          ></el-input>
+          />
         </el-form-item>
 
         <el-form-item label="班主任ID">
@@ -292,7 +285,7 @@
               :label="item"
               :value="item"
               :default-value="classform.headTeacherId"
-            ></el-option>
+            />
           </el-select>
         </el-form-item>
         <el-form-item label="教师姓名">
@@ -310,7 +303,7 @@
               :label="item"
               :value="item"
               :default-value="classform.gradeId"
-            ></el-option>
+            />
           </el-select>
         </el-form-item>
 
@@ -322,7 +315,7 @@
               :label="item"
               :value="item"
               :default-value="classform.majorId"
-            ></el-option>
+            />
           </el-select>
         </el-form-item>
       </el-form>
@@ -333,314 +326,315 @@
     </el-dialog>
   </div>
 </template>
-  
+
   <script>
-import moment from "moment";
-import {
-  getClassList,
-  getGradeList,
-  getClassListBygradeId,
-  getMajorByclassId,
-  getGradeByclassId,
-  getclassPage,
-  addClass,
-  updataClass,
-  removeclass,
-  getLevelList
-} from "@/api/class";
-import { getMajorList } from "@/api/major";
-import {
-  getTeacherByRoleId,
-  getTeacherList,
-  getTeacherNameById,
-} from "@/api/teacher";
-import { getUserPermission } from "@/api/userpermission";
-export default {
-  name: "class",
-  data() {
-    const searchOptions = [
-      "班级id", //0
-      "班级名称", //1
-      "年级", //2
-      "专业", //3
-      "班主任", //4
-    ];
-    return {
-      tableData: [],
-      tableData1: [],
-      total: 0,
-      pageNum: 1,
-      pageSize: 2,
-      checkedsearchs: ["班级id"], //选择的条件
-      searchs: searchOptions,
-      searchContent: [], //输入的条件
-      searchString: "",
-      addclass: false, //新增班级弹框
-      updataclass: false, //修改班级弹窗
-      selectedId: [], //选中的列表id
-      classform: {
-        classId: "",
-        className: "",
-        headTeacherId: "",
-        gradeId: "",
-        majorId: "",
-        level:0
-      },
-      teacherName: "",
-      levelList:[],
-      grades: [],
-      classIds: [],
-      majors: [],
-      teachers: [],
-      authority: [], //权限
-    };
-  },
-  created() {
-    //请求分页查询数据
-    this.load();
-    //请求班级、年级、专业等数据
-    this.getsomeList();
-    //获取权限
-    this.getauthority();
-  },
-  methods: {
-    async load() {
-      this.tableData = [];
+  import { formatDate } from '@/utils/dateUtils'
+  import {
+    getClassList,
+    getGradeList,
+    getClassListBygradeId,
+    getMajorByclassId,
+    getGradeByclassId,
+    getclassPage,
+    addClass,
+    updataClass,
+    removeclass,
+    getLevelList
+  } from '@/api/class'
+  import { getMajorList } from '@/api/major'
+  import {
+    getTeacherByRoleId,
+    getTeacherList,
+    getTeacherNameById
+  } from '@/api/teacher'
+  import { getUserPermission } from '@/api/userpermission'
+  export default {
+    name: 'class',
+    data() {
+      const searchOptions = [
+        '班级id', //0
+        '班级名称', //1
+        '年级', //2
+        '专业', //3
+        '班主任' //4
+      ]
+      return {
+        tableData: [],
+        tableData1: [],
+        total: 0,
+        pageNum: 1,
+        pageSize: 2,
+        checkedsearchs: ['班级id'], //选择的条件
+        searchs: searchOptions,
+        searchContent: [], //输入的条件
+        searchString: '',
+        addclass: false, //新增班级弹框
+        updataclass: false, //修改班级弹窗
+        selectedId: [], //选中的列表id
+        classform: {
+          classId: '',
+          className: '',
+          headTeacherId: '',
+          gradeId: '',
+          majorId: '',
+          level:0
+        },
+        teacherName: '',
+        levelList:[],
+        grades: [],
+        classIds: [],
+        majors: [],
+        teachers: [],
+        authority: [] //权限
+      }
+    },
+    created() {
       //请求分页查询数据
-      const params = {
-        pageNum: this.pageNum,
-        pageSize: this.pageSize,
-        searchString: this.searchString,
-      };
-      const res = await getclassPage(params);
-      if (res.code == 200) {
-        this.tableData1 = res.data.records;
-        this.total = res.data.total;
-        // 根据教师id获取教师信息并重新渲染页面
-        this.getTeachersAndRender();
-      }
+      this.load()
+      //请求班级、年级、专业等数据
+      this.getsomeList()
+      //获取权限
+      this.getauthority()
     },
-    //根据教师id获取教师信息并重新渲染页面
-    async getTeachersAndRender() {
-      for (const item of this.tableData1) {
-        const res = await getTeacherByRoleId(item.headTeacherId);
-        if (res.code == 200) {
-          item.teacherName = res.data.name;
-          item.email = res.data.email;
-          item.phone = res.data.phone;
-          item.address = res.data.address;
+    methods: {
+      async load() {
+        this.tableData = []
+        //请求分页查询数据
+        const params = {
+          pageNum: this.pageNum,
+          pageSize: this.pageSize,
+          searchString: this.searchString
         }
-      }
-      // 重新渲染页面的逻辑，例如更新表格数据等
-      this.renderTable();
-    },
-    renderTable() {
-      this.tableData = this.tableData1;
-    },
+        const res = await getclassPage(params)
+        if (res.code == 200) {
+          this.tableData1 = res.data.records
+          this.total = res.data.total
+          // 根据教师id获取教师信息并重新渲染页面
+          this.getTeachersAndRender()
+        }
+      },
+      //根据教师id获取教师信息并重新渲染页面
+      async getTeachersAndRender() {
+        for (const item of this.tableData1) {
+          const res = await getTeacherByRoleId(item.headTeacherId)
+          if (res.code == 200) {
+            item.teacherName = res.data.name
+            item.email = res.data.email
+            item.phone = res.data.phone
+            item.address = res.data.address
+          }
+        }
+        // 重新渲染页面的逻辑，例如更新表格数据等
+        this.renderTable()
+      },
+      renderTable() {
+        this.tableData = this.tableData1
+      },
 
-    //获取权限列表
-    async getauthority() {
-      let user = JSON.parse(localStorage.getItem("user"));
       //获取权限列表
-      const props = {
-        roleId: user.roleId,
-      };
-      const res = await getUserPermission(props);
-      if (res.code == 200) {
-        this.authority = res.data;
-      }
-    },
+      async getauthority() {
+        const { getUser } = require('@/utils/storage')
+        const user = getUser()
+        //获取权限列表
+        const props = {
+          roleId: user.roleId
+        }
+        const res = await getUserPermission(props)
+        if (res.code == 200) {
+          this.authority = res.data
+        }
+      },
 
-    // 获取班级、年级、专业等数据
-    async getsomeList() {
-      const res1 = await getClassList();
-      const res2 = await getGradeList();
-      const res3 = await getMajorList();
-      const res4 = await getLevelList()
-      const res = await getTeacherList();
-      if (res.code == 200) {
-        this.teachers = res.data;
-      }
-      if (res1.code == 200) {
-        this.classIds = res1.data;
-      }
-      if (res2.code == 200) {
-        this.grades = res2.data;
-      }
-      if (res3.code == 200) {
-        this.majors = res3.data;
-      }
-      if(res4.code == 200){
-        this.levelList = res4.data
-      }
-    },
-    handExcelleImportSuccess() {
-      this.$message.success("导入成功");
-      this.load();
-    },
-    handleExcelleImportError() {
-      this.$message.error("导入失败");
-      this.load();
-    },
-    //导入接口
-    // importBtn(){
-    //   console.log("导入");
-    // },
-    //导出接口
-    exportBtn() {
-      // console.log("导出");
-      window.open("http://localhost:9001/sms/admin/classs/export");
-    },
-    reset() {
-      this.checkedsearchs = ["班级id"];
-      this.handlecheckedsearchsChange();
-      this.handleSearch();
-    },
-    handleSizeChange(pageSize) {
-      this.pageSize = pageSize;
-      this.load();
-    },
-    handleCurrentChange(pageNum) {
-      this.pageNum = pageNum;
-      this.load();
-    },
+      // 获取班级、年级、专业等数据
+      async getsomeList() {
+        const res1 = await getClassList()
+        const res2 = await getGradeList()
+        const res3 = await getMajorList()
+        const res4 = await getLevelList()
+        const res = await getTeacherList()
+        if (res.code == 200) {
+          this.teachers = res.data
+        }
+        if (res1.code == 200) {
+          this.classIds = res1.data
+        }
+        if (res2.code == 200) {
+          this.grades = res2.data
+        }
+        if (res3.code == 200) {
+          this.majors = res3.data
+        }
+        if (res4.code == 200){
+          this.levelList = res4.data
+        }
+      },
+      handExcelleImportSuccess() {
+        this.$message.success('导入成功')
+        this.load()
+      },
+      handleExcelleImportError() {
+        this.$message.error('导入失败')
+        this.load()
+      },
+      //导入接口
+      // importBtn(){
+      //   console.log("导入");
+      // },
+      //导出接口
+      exportBtn() {
+        // console.log("导出");
+        window.open('http://localhost:9001/sms/admin/classs/export')
+      },
+      reset() {
+        this.checkedsearchs = ['班级id']
+        this.handlecheckedsearchsChange()
+        this.handleSearch()
+      },
+      handleSizeChange(pageSize) {
+        this.pageSize = pageSize
+        this.load()
+      },
+      handleCurrentChange(pageNum) {
+        this.pageNum = pageNum
+        this.load()
+      },
 
-    selectCondition(condition) {
-      this.searchCondition = condition;
-    },
+      selectCondition(condition) {
+        this.searchCondition = condition
+      },
 
-    handlecheckedsearchsChange() {
-      this.searchContent = [];
-    },
+      handlecheckedsearchsChange() {
+        this.searchContent = []
+      },
 
-    //批量选中
-    handleSelectionChange(val) {
-      // [{},{}] =>[1,2,3]
-      this.selectedId = val.map((element) => element.id);
-    },
+      //批量选中
+      handleSelectionChange(val) {
+        // [{},{}] =>[1,2,3]
+        this.selectedId = val.map((element) => element.id)
+      },
 
-    //批量删除
-    batchDeletion() {
-      this.selectedId.forEach((id) => {
-        this.delclass(id);
-      });
-    },
-    //选择年级
-    async choiceGradeFunc() {
-      const params = {
-        gradeId: this.classform.gradeId,
-      };
-      const res = await getClassListBygradeId(params);
-      if (res.code == 200) {
-        this.classIds = res.data;
-      }
-    },
+      //批量删除
+      batchDeletion() {
+        this.selectedId.forEach((id) => {
+          this.delclass(id)
+        })
+      },
+      //选择年级
+      async choiceGradeFunc() {
+        const params = {
+          gradeId: this.classform.gradeId
+        }
+        const res = await getClassListBygradeId(params)
+        if (res.code == 200) {
+          this.classIds = res.data
+        }
+      },
 
-    //选中班主任
-    async choiceTeacherFunc() {
-      const res = await getTeacherNameById(this.classform.headTeacherId);
-      if (res.code == 200) {
-        this.teacherName = res.data;
-      }
-    },
+      //选中班主任
+      async choiceTeacherFunc() {
+        const res = await getTeacherNameById(this.classform.headTeacherId)
+        if (res.code == 200) {
+          this.teacherName = res.data
+        }
+      },
 
-    addclassFunc() {
-      this.classform = {};
-      //调用接口获得年级、班级、专业列表
-      this.getsomeList();
+      addclassFunc() {
+        this.classform = {}
+        //调用接口获得年级、班级、专业列表
+        this.getsomeList()
 
-      this.addclass = true;
-    },
-    addclasssubmitoff() {
-      this.classform = {};
-      this.userform = {};
-      this.addclass = false;
-      this.load();
-    },
-    async addclasssubmit() {
-      this.addclass = false;
-      const res = await addClass(this.classform);
-      if (res.code == 200) {
-        this.$message.success(res.msg);
-      } else {
-        this.$message.error(res.msg);
-      }
-      this.load();
-    },
+        this.addclass = true
+      },
+      addclasssubmitoff() {
+        this.classform = {}
+        this.userform = {}
+        this.addclass = false
+        this.load()
+      },
+      async addclasssubmit() {
+        this.addclass = false
+        const res = await addClass(this.classform)
+        if (res.code == 200) {
+          this.$message.success(res.msg)
+        } else {
+          this.$message.error(res.msg)
+        }
+        this.load()
+      },
 
-    //删除班级
-    async delclass(id) {
-      const res = await removeclass(id);
+      //删除班级
+      async delclass(id) {
+        const res = await removeclass(id)
 
-      if (res.code == 200) {
-        this.$message.success("删除成功");
-      } else {
-        this.$message.error("删除失败");
-      }
+        if (res.code == 200) {
+          this.$message.success('删除成功')
+        } else {
+          this.$message.error('删除失败')
+        }
 
-      this.load();
-    },
-    updataclassfunc(row) {
-      this.updataclass = true;
-      this.classform = row;
-      this.choiceTeacherFunc()
-    },
-    updataclasssubmitoff() {
-      this.classform = {};
-      this.userform = {};
-      this.updataclass = false;
-      this.load();
-    },
-    async updataclasssubmit() {
-      this.updataclass = false;
-      const res = await updataClass(this.classform);
-      if (res.code == 200) {
-        this.$message.success("修改成功");
-      } else {
-        this.$message.error("修改失败");
-      }
-    },
-    handleSearch() {
-      this.searchString = "";
-      for (let index = 0; index < this.checkedsearchs.length; index++) {
-        switch (this.checkedsearchs[index]) {
+        this.load()
+      },
+      updataclassfunc(row) {
+        this.updataclass = true
+        this.classform = row
+        this.choiceTeacherFunc()
+      },
+      updataclasssubmitoff() {
+        this.classform = {}
+        this.userform = {}
+        this.updataclass = false
+        this.load()
+      },
+      async updataclasssubmit() {
+        this.updataclass = false
+        const res = await updataClass(this.classform)
+        if (res.code == 200) {
+          this.$message.success('修改成功')
+        } else {
+          this.$message.error('修改失败')
+        }
+      },
+      handleSearch() {
+        this.searchString = ''
+        for (let index = 0; index < this.checkedsearchs.length; index++) {
+          switch (this.checkedsearchs[index]) {
           case this.searchs[0]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&class_id=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&class_id=' + this.searchContent[index]
+            break
           case this.searchs[1]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&class_name=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&class_name=' + this.searchContent[index]
+            break
           case this.searchs[4]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&head_teacher_id=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&head_teacher_id=' + this.searchContent[index]
+            break
           case this.searchs[2]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&grade_id=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&grade_id=' + this.searchContent[index]
+            break
           case this.searchs[3]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&major_id=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&major_id=' + this.searchContent[index]
+            break
+          }
         }
+        this.load()
       }
-      this.load();
-    },
-  },
-};
+    }
+  }
 </script>
-  
+
 <style scoped>
 </style>

@@ -32,8 +32,7 @@
               placeholder="请选择考试日期"
               @change="chooseExamdataChange"
               value-format="yyyy-MM-dd HH:mm:ss"
-            >
-            </el-date-picker>
+            />
           </div>
           <div class="block" v-else-if="check === searchs[7]">
             <el-select
@@ -46,7 +45,7 @@
                 :key="index"
                 :label="item"
                 :value="item"
-              ></el-option>
+              />
             </el-select>
           </div>
           <div class="block" v-else-if="check === searchs[8]">
@@ -60,7 +59,7 @@
                 :key="index"
                 :label="item"
                 :value="item"
-              ></el-option>
+              />
             </el-select>
           </div>
           <div v-else-if="check === searchs[3]">
@@ -70,7 +69,7 @@
                 :key="index"
                 :label="item"
                 :value="item"
-              ></el-option>
+              />
             </el-select>
           </div>
           <div v-else-if="check === searchs[4]">
@@ -80,7 +79,7 @@
                 :key="index"
                 :label="item"
                 :value="item"
-              ></el-option>
+              />
             </el-select>
           </div>
           <div v-else-if="check === searchs[5]">
@@ -90,7 +89,7 @@
                 :key="index"
                 :label="item"
                 :value="item"
-              ></el-option>
+              />
             </el-select>
           </div>
           <div v-else-if="check === searchs[9]" style="display: flex">
@@ -104,7 +103,7 @@
                 :key="index"
                 :label="item"
                 :value="item"
-              ></el-option>
+              />
             </el-select>
 
             <div v-if="comparesIf == compare[3]" style="display: flex">
@@ -113,14 +112,14 @@
                 controls-position="right"
                 @change="handlecomparesXyChange"
                 :min="0"
-              ></el-input-number>
+              />
               ~
               <el-input-number
                 v-model="comparesXy"
                 controls-position="right"
                 @change="handlecomparesXyChange"
                 :min="0"
-              ></el-input-number>
+              />
             </div>
             <div v-else>
               <el-input-number
@@ -128,7 +127,7 @@
                 controls-position="right"
                 @change="handlecomparesXyChange"
                 :min="0"
-              ></el-input-number>
+              />
             </div>
           </div>
           <el-input
@@ -136,19 +135,22 @@
             v-model="searchContent[index]"
             :placeholder="check"
             suffix-icon="el-icon-search"
-          ></el-input>
+          />
         </div>
 
-        <el-button type="primary" style="margin-left: 5px" @click="handleSearch"
-          >搜索</el-button
+        <el-button type="primary"
+                   style="margin-left: 5px"
+                   @click="handleSearch"
+        >搜索</el-button
         >
         <el-button type="warning" @click="reset">重置</el-button>
       </div>
 
       <!-- 功能菜单 -->
       <div style="position: absolute; right: 0px; top: 0px">
-        <el-button type="primary" @click="addStudentScoreFunc"
-          >新增 <i class="el-icon-circle-plus-outline"></i
+        <el-button type="primary"
+                   @click="addStudentScoreFunc"
+        >新增 <i class="el-icon-circle-plus-outline"></i
         ></el-button>
         <el-popconfirm
           style="margin: 0 10px"
@@ -159,8 +161,9 @@
           title="确定删除吗？"
           @confirm="batchDeletion"
         >
-          <el-button type="danger" slot="reference"
-            >批量删除 <i class="el-icon-remove-outline"></i
+          <el-button type="danger"
+                     slot="reference"
+          >批量删除 <i class="el-icon-remove-outline"></i
           ></el-button>
         </el-popconfirm>
 
@@ -172,13 +175,15 @@
           :on-success="handExcelleImportSuccess"
           :on-error="handleExcelleImportError"
         >
-          <el-button type="primary" style="margin-right: 5px"
-            >导入 <i class="el-icon-upload"></i
+          <el-button type="primary"
+                     style="margin-right: 5px"
+          >导入 <i class="el-icon-upload"></i
           ></el-button>
         </el-upload>
 
-        <el-button type="primary" @click="exportBtn"
-          >导出 <i class="el-icon-download"></i
+        <el-button type="primary"
+                   @click="exportBtn"
+        >导出 <i class="el-icon-download"></i
         ></el-button>
       </div>
     </div>
@@ -191,7 +196,7 @@
       stripe
       @selection-change="handleSelectionChange"
     >
-      <el-table-column type="selection" width="55"> </el-table-column>
+      <el-table-column type="selection" width="55"/>
       <el-table-column type="expand">
         <template slot-scope="props">
           <el-form
@@ -257,7 +262,7 @@
                       props.row.examDate
                     )
                   "
-                ></el-input-number>
+                />
                 <!-- 通过方法获取成绩最大值 -->
               </el-form-item>
               <div style="margin-left: 40px; font-size: 16px">
@@ -283,50 +288,42 @@
         prop="student.id"
         label="学号"
         width="140"
-      ></el-table-column>
+      />
       <el-table-column
         prop="student.name"
         label="姓名"
         width="100"
-      ></el-table-column>
-      <el-table-column prop="student.gender" label="性别" width="60">
-      </el-table-column>
-      <el-table-column prop="examDate" label="考试日期" width="200">
-      </el-table-column>
-      <el-table-column prop="examName" label="考试名称" width="200">
-      </el-table-column>
-      <el-table-column prop="student.grade" label="年级" width="80">
-      </el-table-column>
-      <el-table-column prop="student.classId" label="班级" width="120">
-      </el-table-column>
+      />
+      <el-table-column prop="student.gender" label="性别" width="60"/>
+      <el-table-column prop="examDate" label="考试日期" width="200"/>
+      <el-table-column prop="examName" label="考试名称" width="200"/>
+      <el-table-column prop="student.grade" label="年级" width="80"/>
+      <el-table-column prop="student.classId" label="班级" width="120"/>
       <el-table-column
         :prop="subject != '总分' ? 'sum' : 'sums'"
         sortable
         :label="subject != '总分' ? subject : '总分'"
         width="160"
-      >
-      </el-table-column>
+      />
       <el-table-column
         prop="gradeRanking"
         sortable
         label="年级排名"
         width="100"
-      >
-      </el-table-column>
+      />
       <el-table-column
         prop="classRanking"
         sortable
         label="班级排名"
         width="100"
-      >
-      </el-table-column>
+      />
       <el-table-column label="操作">
         <template slot-scope="scope">
           <el-button
             type="primary"
             size="mini"
             @click="updatastudentfunc(scope.row)"
-            >编辑</el-button
+          >编辑</el-button
           >
           <el-popconfirm
             style="margin-left: 10px"
@@ -337,8 +334,10 @@
             title="确定删除吗？"
             @confirm="delStudentScore(scope.row)"
           >
-            <el-button type="danger" size="mini" slot="reference"
-              >删除</el-button
+            <el-button type="danger"
+                       size="mini"
+                       slot="reference"
+            >删除</el-button
             >
           </el-popconfirm>
         </template>
@@ -355,8 +354,7 @@
         :page-size="pageSize"
         layout="total, sizes, prev, pager, next, jumper"
         :total="total"
-      >
-      </el-pagination>
+      />
     </div>
 
     <!-- 新增学生成绩 -->
@@ -367,7 +365,7 @@
             v-model="stuScore.stuform.id"
             @change="getStuById(stuScore.stuform.id)"
             placeholder="请输入学号"
-          ></el-input>
+          />
         </el-form-item>
 
         <el-form-item label="姓名">
@@ -393,7 +391,7 @@
               :key="index"
               :label="item"
               :value="item"
-            ></el-option>
+            />
           </el-select>
         </el-form-item>
 
@@ -405,477 +403,480 @@
               :key="index"
               :label="item"
               :value="item"
-            ></el-option>
+            />
           </el-select>
           <!-- 输入成绩 -->
           <el-input-number
             v-model="stuScore.scores[subject]"
             controls-position="right"
             :min="0"
-          ></el-input-number>
+          />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="addStudentScoresubmitoff">取 消</el-button>
-        <el-button type="primary" @click="addStudentScoresubmit"
-          >确 定</el-button
+        <el-button type="primary"
+                   @click="addStudentScoresubmit"
+        >确 定</el-button
         >
       </div>
     </el-dialog>
   </div>
 </template>
-  
+
   <script>
-import moment from "moment";
-import {
-  getStudentPage,
-  saveStudent,
-  removeStudent,
-  updatastudent,
-  getStuById,
-} from "@/api/student";
-import {
-  getUser,
-  updateIsActivate,
-  addUser,
-  removeUser,
-  updataUser,
-} from "@/api/user";
-import {
-  getClassList,
-  getGradeList,
-  getClassListBygradeId,
-  getMajorByclassId,
-  getGradeByclassId,
-} from "@/api/class";
-import {
-  getStuScorePage,
-  getStuScoreList,
-  updataScore,
-  getExamList,
-  addStudentScore,
-  delStudentScore,
-  getScoreTotal,
-} from "@/api/scores";
-import {
-  getSubjectList,
-  getSubjectMax,
-  getClassAve,
-  getGradeAve,
-} from "@/api/course";
-import { getMajorList } from "@/api/major";
-import RadarChart from "@/components/fig/RadarChart.vue";
-import ScoreBarChart from "@/components/fig/ScoreBarChart.vue";
-export default {
-  components: { RadarChart, ScoreBarChart },
-  name: "Scores",
-  data() {
-    const searchOptions = [
-      "学号", //0
-      "姓名", //1
-      "性别", //2
-      "年级", //3
-      "班级", //4
-      "专业", //5
-      "考试日期", //6
-      "考试名称", //7
-      "考试科目", //8
-      "考试成绩", //9
-    ];
-    return {
-      compare: ["大于", "等于", "小于", "介于"],
-      tableData: [],
-      total: 0,
-      pageNum: 1,
-      pageSize: 3,
-      checkedsearchs: [], //选择的条件
-      searchs: searchOptions,
-      searchContent: [], //输入的条件
-      comparesIf: "", //成绩搜索条件
-      comparesDy: 0,
-      comparesXy: 0,
-      compares: 0,
-      searchString: "",
-      addStudentScore: false, //新增学生弹框
-      updataStudent: false, //修改学生弹窗
-      activationIn: false, //激活
-      selectedId: [],
-      chooseExamdata: "",
-      chooseExamname: "",
-      stuform: {
-        id: "",
-        password: "",
-        activation: 0,
-        name: "",
-        gender: "",
-        birthday: "",
-        grade: "",
-        classId: "",
-        major: "",
-        email: "",
-        phone: "",
-        address: "",
-      },
-      stuScore: {
-        classRanking: 0,
-        examDate: "",
-        examName: "",
-        scores: {},
-        gradeRanking: 0,
-        stuform: {},
-      },
-      grades: [], //年级列表
-      classIds: [], //班级列表
-      majors: [], //专业列表
-      examNames: [], //考试列表
-      subjects: [], //考试科目
-      subject: "总分", //选中的科目
-      studentList: [],
-    };
-  },
-  created() {
-    //请求分页查询数据
-    this.load();
-    //请求班级、年级、专业等数据
-    this.getsomeList();
-  },
-  methods: {
-    // 获取用户数据
-    async load() {
-      this.tableData = [];
+  import { formatDate } from '@/utils/dateUtils'
+  import {
+    getStudentPage,
+    saveStudent,
+    removeStudent,
+    updatastudent,
+    getStuById
+  } from '@/api/student'
+  import {
+    getUser,
+    updateIsActivate,
+    addUser,
+    removeUser,
+    updataUser
+  } from '@/api/user'
+  import {
+    getClassList,
+    getGradeList,
+    getClassListBygradeId,
+    getMajorByclassId,
+    getGradeByclassId
+  } from '@/api/class'
+  import {
+    getStuScorePage,
+    getStuScoreList,
+    updataScore,
+    getExamList,
+    addStudentScore,
+    delStudentScore,
+    getScoreTotal
+  } from '@/api/scores'
+  import {
+    getSubjectList,
+    getSubjectMax,
+    getClassAve,
+    getGradeAve
+  } from '@/api/course'
+  import { getMajorList } from '@/api/major'
+  import RadarChart from '@/components/fig/RadarChart.vue'
+  import ScoreBarChart from '@/components/fig/ScoreBarChart.vue'
+  export default {
+    components: { RadarChart, ScoreBarChart },
+    name: 'Scores',
+    data() {
+      const searchOptions = [
+        '学号', //0
+        '姓名', //1
+        '性别', //2
+        '年级', //3
+        '班级', //4
+        '专业', //5
+        '考试日期', //6
+        '考试名称', //7
+        '考试科目', //8
+        '考试成绩' //9
+      ]
+      return {
+        compare: ['大于', '等于', '小于', '介于'],
+        tableData: [],
+        total: 0,
+        pageNum: 1,
+        pageSize: 3,
+        checkedsearchs: [], //选择的条件
+        searchs: searchOptions,
+        searchContent: [], //输入的条件
+        comparesIf: '', //成绩搜索条件
+        comparesDy: 0,
+        comparesXy: 0,
+        compares: 0,
+        searchString: '',
+        addStudentScore: false, //新增学生弹框
+        updataStudent: false, //修改学生弹窗
+        activationIn: false, //激活
+        selectedId: [],
+        chooseExamdata: '',
+        chooseExamname: '',
+        stuform: {
+          id: '',
+          password: '',
+          activation: 0,
+          name: '',
+          gender: '',
+          birthday: '',
+          grade: '',
+          classId: '',
+          major: '',
+          email: '',
+          phone: '',
+          address: ''
+        },
+        stuScore: {
+          classRanking: 0,
+          examDate: '',
+          examName: '',
+          scores: {},
+          gradeRanking: 0,
+          stuform: {}
+        },
+        grades: [], //年级列表
+        classIds: [], //班级列表
+        majors: [], //专业列表
+        examNames: [], //考试列表
+        subjects: [], //考试科目
+        subject: '总分', //选中的科目
+        studentList: []
+      }
+    },
+    created() {
       //请求分页查询数据
-      const params = {
-        pageNum: this.pageNum,
-        pageSize: this.pageSize,
-        searchString: this.searchString,
-      };
-      const res = await getStuScoreList(params);
-
-      if (res.code == 200) {
-        this.studentList = res.data.data.records;
-        const res1 = await getStuScorePage(this.studentList);
-        if (res1.code == "200") {
-          this.tableData = res1.data;
-          this.handlecomparesXyChange();
-          this.getStudentScoresInfo();
-          this.total = res.data.data.total;
+      this.load()
+      //请求班级、年级、专业等数据
+      this.getsomeList()
+    },
+    methods: {
+      // 获取用户数据
+      async load() {
+        this.tableData = []
+        //请求分页查询数据
+        const params = {
+          pageNum: this.pageNum,
+          pageSize: this.pageSize,
+          searchString: this.searchString
         }
-        const res2 = await getScoreTotal();
+        const res = await getStuScoreList(params)
+
+        if (res.code == 200) {
+          this.studentList = res.data.data.records
+          const res1 = await getStuScorePage(this.studentList)
+          if (res1.code == '200') {
+            this.tableData = res1.data
+            this.handlecomparesXyChange()
+            this.getStudentScoresInfo()
+            this.total = res.data.data.total
+          }
+          const res2 = await getScoreTotal()
+          if (res2.code == 200) {
+            this.total = res2.data
+          }
+        }
+      },
+
+      // 获取班级、年级、专业等数据
+      async getsomeList() {
+        const res1 = await getClassList() // 获取班级列表
+        const res2 = await getGradeList() // 获取年级列表
+        const res3 = await getMajorList() // 获取专业列表
+        const res4 = await getExamList() // 获取考试列表
+        const res5 = await getSubjectList() // 获取考试科目
+
+        if (res1.code == 200) {
+          this.classIds = res1.data
+        }
         if (res2.code == 200) {
-          this.total = res2.data;
+          this.grades = res2.data
         }
-      }
-    },
+        if (res3.code == 200) {
+          this.majors = res3.data
+        }
+        if (res4.code == 200) {
+          this.examNames = res4.data
+        }
+        if (res5.code == 200) {
+          this.subjects = res5.data
+        }
+      },
+      handExcelleImportSuccess() {
+        this.$message.success('导入成功')
+        this.load()
+      },
+      handleExcelleImportError() {
+        this.$message.error('导入失败')
+        this.load()
+      },
+      //导入接口
+      // importBtn(){
+      //   console.log("导入");
+      // },
+      //导出接口
+      exportBtn() {
+        // console.log("导出");
+        window.open('http://localhost:9001/sms/admin/score/export')
+      },
 
-    // 获取班级、年级、专业等数据
-    async getsomeList() {
-      const res1 = await getClassList(); // 获取班级列表
-      const res2 = await getGradeList(); // 获取年级列表
-      const res3 = await getMajorList(); // 获取专业列表
-      const res4 = await getExamList(); // 获取考试列表
-      const res5 = await getSubjectList(); // 获取考试科目
+      handleSizeChange(pageSize) {
+        this.pageSize = pageSize
+        this.load()
+      },
+      handleCurrentChange(pageNum) {
+        this.pageNum = pageNum
+        this.load()
+      },
 
-      if (res1.code == 200) {
-        this.classIds = res1.data;
-      }
-      if (res2.code == 200) {
-        this.grades = res2.data;
-      }
-      if (res3.code == 200) {
-        this.majors = res3.data;
-      }
-      if (res4.code == 200) {
-        this.examNames = res4.data;
-      }
-      if (res5.code == 200) {
-        this.subjects = res5.data;
-      }
-    },
-    handExcelleImportSuccess() {
-      this.$message.success("导入成功");
-      this.load();
-    },
-    handleExcelleImportError() {
-      this.$message.error("导入失败");
-      this.load();
-    },
-    //导入接口
-    // importBtn(){
-    //   console.log("导入");
-    // },
-    //导出接口
-    exportBtn() {
-      // console.log("导出");
-      window.open("http://localhost:9001/sms/admin/score/export");
-    },
+      handlecheckedsearchsChange() {
+        this.searchContent = []
+      },
 
-    handleSizeChange(pageSize) {
-      this.pageSize = pageSize;
-      this.load();
-    },
-    handleCurrentChange(pageNum) {
-      this.pageNum = pageNum;
-      this.load();
-    },
+      //通过学号获取信息
+      async getStuById(id) {
+        const res = await getStuById(id)
+        if (res.code == 200) {
+          this.stuScore.stuform = res.data
+        }
+      },
 
-    handlecheckedsearchsChange() {
-      this.searchContent = [];
-    },
+      //批量选中
+      handleSelectionChange(val) {
+        // [{},{}] =>[1,2,3]
+        val.forEach((index, value) => {
+          this.selectedId[value] = index
+        })
+      },
+      //批量删除
+      batchDeletion() {
+        this.selectedId.forEach((item) => {
+          this.delStudentScore(item)
+        })
+      },
 
-    //通过学号获取信息
-    async getStuById(id) {
-      const res = await getStuById(id);
-      if (res.code == 200) {
-        this.stuScore.stuform = res.data;
-      }
-    },
+      //根据考试日期筛选
+      async chooseExamdataChange() {
+        await this.load()
+        this.tableData = this.tableData.filter(
+          (item) => item.examDate == this.chooseExamdata
+        )
+      },
+      //根据考试名称进行筛选
+      async chooseExamnameChange() {
+        await this.load()
+        this.tableData = this.tableData.filter(
+          (item) => item.examName == this.chooseExamname
+        )
+      },
+      async delStudentScore(row) {
+        const params = {
+          studentId: row.student.id,
+          examName: row.examName
+        }
+        const res = await delStudentScore(params)
+        if (res.code == 200) {
+          this.$message.success(res.msg)
+        } else {
+          this.$message.error(res.msg)
+        }
+        this.load()
+      },
+      //添加学生成绩
+      addStudentScoreFunc() {
+        this.stuScore = {
+          stuform: {},
+          scores: {}
+        }
+        this.subject = ''
+        //调用接口获得年级、班级、专业列表
+        this.getsomeList()
+        this.addStudentScore = true
+      },
 
-    //批量选中
-    handleSelectionChange(val) {
-      // [{},{}] =>[1,2,3]
-      val.forEach((index, value) => {
-        this.selectedId[value] = index;
-      });
-    },
-    //批量删除
-    batchDeletion() {
-      this.selectedId.forEach((item) => {
-        this.delStudentScore(item);
-      });
-    },
+      //重置
+      reset() {
+        this.checkedsearchs = []
+        this.searchContent = []
+        this.comparesIf = ''
+        this.comparesDy = 0
+        this.comparesXy = 0
+        this.compares = 0
+        this.subject = '总分'
+        this.chooseExamdata = ''
+        this.chooseExamname = ''
+        this.handleSearch()
+      },
+      //选择班级
+      async choiceClassFunc() {
+        //获得专业
+        const params = {
+          classId: this.stuform.classId
+        }
+        const res1 = await getMajorByclassId(params)
+        const res2 = await getGradeByclassId(params)
+        if (res1.code == 200) {
+          this.majors = res1.data
+        }
+        //获得班级
+        if (res2.code == 200) {
+          this.grades = res2.data
+        }
+      },
 
-    //根据考试日期筛选
-    async chooseExamdataChange() {
-      await this.load();
-      this.tableData = this.tableData.filter(
-        (item) => item.examDate == this.chooseExamdata
-      );
-    },
-    //根据考试名称进行筛选
-    async chooseExamnameChange() {
-      await this.load();
-      this.tableData = this.tableData.filter(
-        (item) => item.examName == this.chooseExamname
-      );
-    },
-    async delStudentScore(row) {
-      const params = {
-        studentId: row.student.id,
-        examName: row.examName,
-      };
-      const res = await delStudentScore(params);
-      if (res.code == 200) {
-        this.$message.success(res.msg);
-      } else {
-        this.$message.error(res.msg);
-      }
-      this.load();
-    },
-    //添加学生成绩
-    addStudentScoreFunc() {
-      this.stuScore = {
-        stuform: {},
-        scores: {},
-      };
-      this.subject = "";
-      //调用接口获得年级、班级、专业列表
-      this.getsomeList();
-      this.addStudentScore = true;
-    },
-
-    //重置
-    reset() {
-      this.checkedsearchs = [];
-      this.searchContent = [];
-      this.comparesIf = "";
-      this.comparesDy = 0;
-      this.comparesXy = 0;
-      this.compares = 0;
-      this.subject = "总分";
-      this.chooseExamdata = "";
-      this.chooseExamname = "";
-      this.handleSearch();
-    },
-    //选择班级
-    async choiceClassFunc() {
-      //获得专业
-      const params = {
-        classId: this.stuform.classId,
-      };
-      const res1 = await getMajorByclassId(params);
-      const res2 = await getGradeByclassId(params);
-      if (res1.code == 200) {
-        this.majors = res1.data;
-      }
-      //获得班级
-      if (res2.code == 200) {
-        this.grades = res2.data;
-      }
-    },
-
-    //更具考试科目修改sum值
-    subjectChange() {
-      this.tableData.forEach((item) => {
-        const str = JSON.stringify(item.scores);
-        const map = JSON.parse(str);
-        item.sum = map[this.subject];
-        item.sums = Object.values(map).reduce((a, b) => a + b, 0);
-      });
-    },
-    //通过成绩查询
-    handlecomparesXyChange() {
-      this.subjectChange();
-      switch (this.comparesIf) {
+      //更具考试科目修改sum值
+      subjectChange() {
+        this.tableData.forEach((item) => {
+          const str = JSON.stringify(item.scores)
+          const map = JSON.parse(str)
+          item.sum = map[this.subject]
+          item.sums = Object.values(map).reduce((a, b) => a + b, 0)
+        })
+      },
+      //通过成绩查询
+      handlecomparesXyChange() {
+        this.subjectChange()
+        switch (this.comparesIf) {
         case this.compare[0]:
           this.tableData = this.tableData.filter(
             (item) =>
-              (this.subject == "总分" ? item.sums : item.sum) >= this.compares
-          );
+              (this.subject == '总分' ? item.sums : item.sum) >= this.compares
+          )
 
-          break;
+          break
         case this.compare[1]:
           this.tableData = this.tableData.filter(
             (item) =>
-              (this.subject == "总分" ? item.sums : item.sum) == this.compares
-          );
-          break;
+              (this.subject == '总分' ? item.sums : item.sum) == this.compares
+          )
+          break
         case this.compare[2]:
           this.tableData = this.tableData.filter(
             (item) =>
-              (this.subject == "总分" ? item.sums : item.sum) <= this.compares
-          );
-          break;
+              (this.subject == '总分' ? item.sums : item.sum) <= this.compares
+          )
+          break
         case this.compare[3]:
           this.tableData = this.tableData.filter(
             (item) =>
-              (this.subject == "总分" ? item.sums : item.sum) >=
-                this.comparesDy &&
-              (this.subject == "总分" ? item.sums : item.sum) <= this.comparesXy
-          );
-          break;
-      }
-    },
+              (this.subject == '总分' ? item.sums : item.sum) >=
+              this.comparesDy &&
+              (this.subject == '总分' ? item.sums : item.sum) <= this.comparesXy
+          )
+          break
+        }
+      },
 
-    // 获取学生成绩信息（要传给雷达图）
-    getStudentScoresInfo() {
-      //获取每个科目的最大值
-      this.tableData.forEach(async (item) => {
-        //获取所有的键
+      // 获取学生成绩信息（要传给雷达图）
+      getStudentScoresInfo() {
+        //获取每个科目的最大值
+        this.tableData.forEach(async (item) => {
+          //获取所有的键
 
-        let keys = Object.keys(item.scores);
-        const date = new Date(item.examDate);
-        const formattedDate = date.toLocaleDateString("zh-CN", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-        });
-        let keysStr = JSON.stringify(keys).replace(/\[|\]/g, "");
-        let params = {
-          examDate: formattedDate,
-          id: item.student.id,
-          objects: keysStr,
-        };
-        const res1 = await getSubjectMax(keys); //获取科目满分
-        const res2 = await getClassAve(params); //获取班级平均分
-        const res3 = await getGradeAve(params); //获取年级平均分
-        if (res1.code == 200) {
-          item.maxScores = res1.data;
+          const keys = Object.keys(item.scores)
+          const date = new Date(item.examDate)
+          const formattedDate = date.toLocaleDateString('zh-CN', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          })
+          const keysStr = JSON.stringify(keys).replace(/\[|\]/g, '')
+          const params = {
+            examDate: formattedDate,
+            id: item.student.id,
+            objects: keysStr
+          }
+          const res1 = await getSubjectMax(keys) //获取科目满分
+          const res2 = await getClassAve(params) //获取班级平均分
+          const res3 = await getGradeAve(params) //获取年级平均分
+          if (res1.code == 200) {
+            item.maxScores = res1.data
+          }
+          if (res2.code == 200) {
+            item.classAve = res2.data
+          }
+          if (res3.code == 200) {
+            item.gradeAve = res3.data
+          }
+        })
+      },
+      //修改成绩
+      async ChangeScores(id, courseName, scores, examDate1) {
+        const dateObj = new Date(examDate1)
+        const examDate = dateObj.toLocaleDateString('zh-CN', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        })
+        const params = {
+          id: id,
+          courseName: courseName,
+          scores: scores,
+          examDate: examDate
         }
-        if (res2.code == 200) {
-          item.classAve = res2.data;
+        const res = await updataScore(params)
+        if (res.code == 200) {
+          this.$message.success('修改成功')
+          this.load()
+        } else {
+          this.$message.error('修改失败')
         }
-        if (res3.code == 200) {
-          item.gradeAve = res3.data;
+      },
+      //取消添加成绩
+      addStudentScoresubmitoff() {
+        this.stuScore = {
+          stuform: {},
+          scores: {}
         }
-      });
-    },
-    //修改成绩
-    async ChangeScores(id, courseName, scores, examDate1) {
-      const dateObj = new Date(examDate1);
-      const examDate = dateObj.toLocaleDateString("zh-CN", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      });
-      const params = {
-        id: id,
-        courseName: courseName,
-        scores: scores,
-        examDate: examDate,
-      };
-      const res = await updataScore(params);
-      if (res.code == 200) {
-      } else {
-        this.$message.error("修改失败");
-      }
-    },
-    //取消添加成绩
-    addStudentScoresubmitoff() {
-      this.stuScore = {
-        stuform: {},
-        scores: {},
-      };
-      this.addStudentScore = false;
-      this.load();
-    },
-    //添加成绩
-    async addStudentScoresubmit() {
-      const str = this.subject + ":" + this.stuScore.scores[this.subject];
-      const params = {
-        studentId: this.stuScore.stuform.id,
-        examName: this.stuScore.examName,
-        score: str,
-      };
-      const res = await addStudentScore(params);
-      if (res.code == 200) {
-        this.$message.success("添加成功");
-      } else {
-        this.$message.error(res.msg);
-      }
-      this.addStudentScore = false;
-      this.load();
-    },
-    //搜索
-    handleSearch() {
-      this.searchString = "";
-      for (let index = 0; index < this.checkedsearchs.length; index++) {
-        switch (this.checkedsearchs[index]) {
+        this.addStudentScore = false
+        this.load()
+      },
+      //添加成绩
+      async addStudentScoresubmit() {
+        const str = this.subject + ':' + this.stuScore.scores[this.subject]
+        const params = {
+          studentId: this.stuScore.stuform.id,
+          examName: this.stuScore.examName,
+          score: str
+        }
+        const res = await addStudentScore(params)
+        if (res.code == 200) {
+          this.$message.success('添加成功')
+        } else {
+          this.$message.error(res.msg)
+        }
+        this.addStudentScore = false
+        this.load()
+      },
+      //搜索
+      handleSearch() {
+        this.searchString = ''
+        for (let index = 0; index < this.checkedsearchs.length; index++) {
+          switch (this.checkedsearchs[index]) {
           case this.searchs[0]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&id=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&id=' + this.searchContent[index]
+            break
           case this.searchs[1]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&name=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&name=' + this.searchContent[index]
+            break
           case this.searchs[2]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&gender=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&gender=' + this.searchContent[index]
+            break
           case this.searchs[3]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&grade=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&grade=' + this.searchContent[index]
+            break
           case this.searchs[4]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&class_id=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&class_id=' + this.searchContent[index]
+            break
           case this.searchs[5]:
             this.searchString +=
               this.searchContent[index] === undefined
-                ? ""
-                : "&major=" + this.searchContent[index];
-            break;
+                ? ''
+                : '&major=' + this.searchContent[index]
+            break
           // case this.searchs[6]:
           //   this.searchString +=
           //     this.searchContent[index] === undefined
@@ -900,13 +901,13 @@ export default {
           //       ? ""
           //       : "&score=" + this.comparesIf + "," + this.compares;
           //   break;
+          }
         }
+        this.load()
       }
-      this.load();
-    },
-  },
-};
+    }
+  }
 </script>
-  
+
   <style scoped>
 </style>

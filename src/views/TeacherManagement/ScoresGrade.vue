@@ -23,8 +23,7 @@
                 :key="item"
                 :label="item"
                 :value="item"
-              >
-              </el-option>
+              />
             </el-select>
           </div>
         </div>
@@ -43,8 +42,7 @@
                 :key="item"
                 :label="item"
                 :value="item"
-              >
-              </el-option>
+              />
             </el-select>
           </div>
         </div>
@@ -63,13 +61,12 @@
                 :key="item"
                 :label="item"
                 :value="item"
-              >
-              </el-option>
+              />
             </el-select>
           </div>
         </div>
         <!-- 实时时间 -->
-        <Realtime class="realtime"></Realtime>
+        <Realtime class="realtime"/>
       </div>
       <!-- 基本信息 -->
       <div class="basicInfo">
@@ -110,7 +107,7 @@
                 v-for="subject in examSubjects"
                 :key="subject"
                 :label="subject"
-              ></el-radio-button>
+              />
             </el-radio-group>
           </div>
           <div class="subject_class_Ranking">
@@ -138,25 +135,25 @@
                 label="年级"
                 width="80"
                 sortable
-              ></el-table-column>
+              />
               <el-table-column
                 prop="classs"
                 label="班级"
                 width="100"
                 sortable
-              ></el-table-column>
+              />
               <el-table-column
                 prop="averageClass"
                 label="平均分"
                 width="100"
                 sortable
-              ></el-table-column>
+              />
               <el-table-column
                 prop="examName"
                 label="考试名称"
                 width="210"
                 sortable
-              ></el-table-column>
+              />
             </el-table>
           </div>
         </div>
@@ -190,7 +187,7 @@
               v-for="subject in examSubjects"
               :key="subject"
               :label="subject"
-            ></el-radio-button>
+            />
           </el-radio-group>
         </div>
         <span
@@ -209,7 +206,7 @@
               line-height: 30px;
               height: 30px;
             "
-            >年级排名范围</span
+          >年级排名范围</span
           >
           <div class="rangkingSelect">
             <el-select
@@ -223,8 +220,7 @@
                 :key="item"
                 :label="item"
                 :value="item"
-              >
-              </el-option>
+              />
             </el-select>
           </div>
         </span>
@@ -233,47 +229,42 @@
         </div>
         <div class="bottom">
           <!-- 学生管理 -->
-          <el-table :data="tableData" height="200" border stripe>
+          <el-table :data="tableData"
+                    height="200"
+                    border
+                    stripe>
             <el-table-column
               prop="student.id"
               label="学号"
               width="200"
-            ></el-table-column>
+            />
             <el-table-column
               prop="student.name"
               label="姓名"
               width="200"
-            ></el-table-column>
-            <el-table-column prop="student.gender" label="性别" width="100">
-            </el-table-column>
-            <el-table-column prop="examDate" label="考试日期" width="200">
-            </el-table-column>
-            <el-table-column prop="examName" label="考试名称" width="200">
-            </el-table-column>
-            <el-table-column prop="student.grade" label="年级" width="110">
-            </el-table-column>
-            <el-table-column prop="student.classId" label="班级" width="185">
-            </el-table-column>
+            />
+            <el-table-column prop="student.gender" label="性别" width="100"/>
+            <el-table-column prop="examDate" label="考试日期" width="200"/>
+            <el-table-column prop="examName" label="考试名称" width="200"/>
+            <el-table-column prop="student.grade" label="年级" width="110"/>
+            <el-table-column prop="student.classId" label="班级" width="185"/>
             <el-table-column
               prop="subjectNum"
               :label="choiceSubject1"
               width="150"
-            >
-            </el-table-column>
+            />
             <el-table-column
               prop="gradeRanking"
               sortable
               label="年级排名"
               width="150"
-            >
-            </el-table-column>
+            />
             <el-table-column
               prop="classRanking"
               sortable
               label="班级排名"
               width="150"
-            >
-            </el-table-column>
+            />
           </el-table>
 
           <!-- 分页 -->
@@ -286,8 +277,7 @@
               :page-size="pageSize"
               layout="total, sizes, prev, pager, next, jumper"
               :total="total"
-            >
-            </el-pagination>
+            />
           </div>
         </div>
       </div>
@@ -296,203 +286,203 @@
 </template>
 
 <script>
-import { getGradeList } from "@/api/class";
-import {
-  getExamList,
-  getAveTableData,
-  getSubjectListByExamNameAndGradeAndMajor,
-  getGradeNum,
-  getStuScoreGradeRankList,
-} from "@/api/scores";
-import { getMajorList } from "@/api/major";
-import GradeRankSegmentChart from "@/components/fig/GradeRankSegmentChart.vue";
-import ScoreRangeChart from "@/components/fig/ScoreRangeChart.vue";
-import AveLineChart from "@/components/fig/AveLineChart.vue";
-import Realtime from "@/components/Realtime.vue";
+  import { getGradeList } from '@/api/class'
+  import {
+    getExamList,
+    getAveTableData,
+    getSubjectListByExamNameAndGradeAndMajor,
+    getGradeNum,
+    getStuScoreGradeRankList
+  } from '@/api/scores'
+  import { getMajorList } from '@/api/major'
+  import GradeRankSegmentChart from '@/components/fig/GradeRankSegmentChart.vue'
+  import ScoreRangeChart from '@/components/fig/ScoreRangeChart.vue'
+  import AveLineChart from '@/components/fig/AveLineChart.vue'
+  import Realtime from '@/components/Realtime.vue'
 
-export default {
-  components: {
-    Realtime,
-    AveLineChart,
-    ScoreRangeChart,
-    GradeRankSegmentChart,
-  },
-  data() {
-    return {
-      examValue: "", //考试名称
-      gradeValue: "", //年级
-      majorValue: "", //专业
-      gradePeople: 0, //年级人数
-      maxScore: 0, //最高分
-      minScore: 0, //最低分
-      aveScore: 0, //平均分
-      tagType: "", //标签类型，用于显示不同的颜色样式，根据分数来判断
-      choiceSubject: "总分", //选择的科目，默认为空
-      choiceSubject1: "总分", //选择的科目，默认为空
-      AveTableData: [], //各班级科目的平均成绩列表
-      examSubjects: [], //考试科目列表
-      examinationList: [],
-      tableData: [],
-      total: 0,
-      pageNum: 1,
-      pageSize: 20,
-      searchString: "",
-      scores: {},
-      majors: [],
-      gradeList: [],
-      rankingRangeList: ["1-100", "101-200", "201-300", "301-400", "401-500"], //排名范围列表
-      rankingRange: "1-100", //排名范围
-    };
-  },
-  created() {
-    this.getsomeList();
-    this.getURLData();
-    this.getScorePage();
-  },
-  methods: {
-    getURLData() {
-      // 获取URL中的查询字符串
-      const queryString = window.location.search;
+  export default {
+    components: {
+      Realtime,
+      AveLineChart,
+      ScoreRangeChart,
+      GradeRankSegmentChart
+    },
+    data() {
+      return {
+        examValue: '', //考试名称
+        gradeValue: '', //年级
+        majorValue: '', //专业
+        gradePeople: 0, //年级人数
+        maxScore: 0, //最高分
+        minScore: 0, //最低分
+        aveScore: 0, //平均分
+        tagType: '', //标签类型，用于显示不同的颜色样式，根据分数来判断
+        choiceSubject: '总分', //选择的科目，默认为空
+        choiceSubject1: '总分', //选择的科目，默认为空
+        AveTableData: [], //各班级科目的平均成绩列表
+        examSubjects: [], //考试科目列表
+        examinationList: [],
+        tableData: [],
+        total: 0,
+        pageNum: 1,
+        pageSize: 20,
+        searchString: '',
+        scores: {},
+        majors: [],
+        gradeList: [],
+        rankingRangeList: ['1-100', '101-200', '201-300', '301-400', '401-500'], //排名范围列表
+        rankingRange: '1-100' //排名范围
+      }
+    },
+    created() {
+      this.getsomeList()
+      this.getURLData()
+      this.getScorePage()
+    },
+    methods: {
+      getURLData() {
+        // 获取URL中的查询字符串
+        const queryString = window.location.search
 
-      // 使用URLSearchParams对象解析查询字符串
-      const urlParams = new URLSearchParams(queryString);
+        // 使用URLSearchParams对象解析查询字符串
+        const urlParams = new URLSearchParams(queryString)
 
-      // 获取exam和grade的值
-      const exam = urlParams.get("exam");
-      const grade = urlParams.get("grade");
-      this.gradeValue = grade;
-      this.examValue = exam;
+        // 获取exam和grade的值
+        const exam = urlParams.get('exam')
+        const grade = urlParams.get('grade')
+        this.gradeValue = grade
+        this.examValue = exam
       // console.log("exam:", exam);
       // console.log("grade:", grade);
-    },
-    async getGradeNum() {
-      const params = {
-        examValue: this.examValue,
-        gradeValue: this.gradeValue,
-        majorValue: this.majorValue,
-        choiceSubject: this.choiceSubject,
-      };
+      },
+      async getGradeNum() {
+        const params = {
+          examValue: this.examValue,
+          gradeValue: this.gradeValue,
+          majorValue: this.majorValue,
+          choiceSubject: this.choiceSubject
+        }
 
-      const res = await getGradeNum(params);
-      if (res.code == 200) {
-        this.gradePeople = res.data.gradePeople; //年级人数
-        this.maxScore = res.data.maxScore; //最高分
-        this.minScore = res.data.minScore; //最低分
-        this.aveScore = res.data.aveScore; //平均分
-      }
-    },
-    //区域2选课程
-    choiceSubjectFunc1() {
-      this.subjectChange();
-      this.getScorePage();
-    },
-    //选择排名
-    choiceRankingRange() {
-      this.getScorePage();
-    },
-    subjectChange() {
-      this.tableData.forEach((item) => {
-        const str = JSON.stringify(item.scores);
-        const map = JSON.parse(str);
-        item.subjectNum = map[this.choiceSubject1];
+        const res = await getGradeNum(params)
+        if (res.code == 200) {
+          this.gradePeople = res.data.gradePeople //年级人数
+          this.maxScore = res.data.maxScore //最高分
+          this.minScore = res.data.minScore //最低分
+          this.aveScore = res.data.aveScore //平均分
+        }
+      },
+      //区域2选课程
+      choiceSubjectFunc1() {
+        this.subjectChange()
+        this.getScorePage()
+      },
+      //选择排名
+      choiceRankingRange() {
+        this.getScorePage()
+      },
+      subjectChange() {
+        this.tableData.forEach((item) => {
+          const str = JSON.stringify(item.scores)
+          const map = JSON.parse(str)
+          item.subjectNum = map[this.choiceSubject1]
         // item.subjectNums = Object.values(map).reduce((a, b) => a + b, 0);
-      });
-    },
-    handleCurrentChange(pageNum) {
-      this.pageNum = pageNum;
-      this.getScorePage();
-    },
-    handleSizeChange(pageSize) {
-      this.pageSize = pageSize;
-      this.getScorePage();
-    },
-    //获取考试page
-    async getScorePage() {
-      this.tableData = [];
-      //请求分页查询数据
-      const params = {
-        pageNum: this.pageNum,
-        pageSize: this.pageSize,
-        rankingRange: this.rankingRange,
-        examValue: this.examValue,
-        gradeValue: this.gradeValue,
-        majorValue: this.majorValue,
-        choiceSubject: this.choiceSubject1,
-      };
-      const res = await getStuScoreGradeRankList(params);
-      if (res.code == 200) {
-        this.tableData = res.data.studentScoresList;
-        this.total = res.data.total;
-        this.subjectChange();
-      }
-    },
-    //选择课程
-    choiceSubjectFunc() {
-      this.getAverageScore();
-      this.getGradeNum();
-    },
-    async getAverageScore() {
-      //将考试，年级，专业（可为空），科目传过去
-      const params = {
-        examValue: this.examValue,
-        gradeValue: this.gradeValue,
-        majorValue: this.majorValue,
-        choiceSubject: this.choiceSubject,
-      };
-      const res = await getAveTableData(params);
-      if (res.code == 200) {
-        this.AveTableData = res.data;
-      } else {
-        this.$message.error(res.msg);
-      }
-    },
-    //获取基本信息
-    async getsomeList() {
-      // const res1 = await getClassList(); // 获取班级列表
-      const res2 = await getGradeList(); // 获取年级列表
-      const res3 = await getMajorList(); // 获取专业列表
-      const res4 = await getExamList(); // 获取考试列表
+        })
+      },
+      handleCurrentChange(pageNum) {
+        this.pageNum = pageNum
+        this.getScorePage()
+      },
+      handleSizeChange(pageSize) {
+        this.pageSize = pageSize
+        this.getScorePage()
+      },
+      //获取考试page
+      async getScorePage() {
+        this.tableData = []
+        //请求分页查询数据
+        const params = {
+          pageNum: this.pageNum,
+          pageSize: this.pageSize,
+          rankingRange: this.rankingRange,
+          examValue: this.examValue,
+          gradeValue: this.gradeValue,
+          majorValue: this.majorValue,
+          choiceSubject: this.choiceSubject1
+        }
+        const res = await getStuScoreGradeRankList(params)
+        if (res.code == 200) {
+          this.tableData = res.data.studentScoresList
+          this.total = res.data.total
+          this.subjectChange()
+        }
+      },
+      //选择课程
+      choiceSubjectFunc() {
+        this.getAverageScore()
+        this.getGradeNum()
+      },
+      async getAverageScore() {
+        //将考试，年级，专业（可为空），科目传过去
+        const params = {
+          examValue: this.examValue,
+          gradeValue: this.gradeValue,
+          majorValue: this.majorValue,
+          choiceSubject: this.choiceSubject
+        }
+        const res = await getAveTableData(params)
+        if (res.code == 200) {
+          this.AveTableData = res.data
+        } else {
+          this.$message.error(res.msg)
+        }
+      },
+      //获取基本信息
+      async getsomeList() {
+        // const res1 = await getClassList(); // 获取班级列表
+        const res2 = await getGradeList() // 获取年级列表
+        const res3 = await getMajorList() // 获取专业列表
+        const res4 = await getExamList() // 获取考试列表
 
-      // if (res1.code == 200) {
-      //   this.classIds = res1.data;
-      // }
-      if (res2.code == 200) {
-        this.gradeList = res2.data;
+        // if (res1.code == 200) {
+        //   this.classIds = res1.data;
+        // }
+        if (res2.code == 200) {
+          this.gradeList = res2.data
         // this.gradeValue = this.gradeList[0];
-      }
-      if (res3.code == 200) {
-        this.majors = res3.data;
-      }
-      if (res4.code == 200) {
-        this.examinationList = res4.data;
+        }
+        if (res3.code == 200) {
+          this.majors = res3.data
+        }
+        if (res4.code == 200) {
+          this.examinationList = res4.data
         // this.examValue = this.examinationList[0];
+        }
+        this.getSubjectList()
+        //请求平均分
+        this.getAverageScore()
+        this.getGradeNum()
+      },
+      async getSubjectList() {
+        const params = {
+          examValue: this.examValue,
+          gradeValue: this.gradeValue,
+          majorValue: this.majorValue
+        }
+        const res5 = await getSubjectListByExamNameAndGradeAndMajor(params) // 获取考试科目
+        if (res5.code == 200) {
+          this.examSubjects = res5.data
+          this.examSubjects.unshift('总分')
+          this.choiceSubjectFunc()
+        }
+      },
+      choiceExamOrGradeOrMajor() {
+        this.getSubjectList()
+        //请求平均分
+        this.getAverageScore()
+        this.getGradeNum()
       }
-      this.getSubjectList();
-      //请求平均分
-      this.getAverageScore();
-      this.getGradeNum();
-    },
-    async getSubjectList() {
-      const params = {
-        examValue: this.examValue,
-        gradeValue: this.gradeValue,
-        majorValue: this.majorValue,
-      };
-      const res5 = await getSubjectListByExamNameAndGradeAndMajor(params); // 获取考试科目
-      if (res5.code == 200) {
-        this.examSubjects = res5.data;
-        this.examSubjects.unshift("总分");
-        this.choiceSubjectFunc();
-      }
-    },
-    choiceExamOrGradeOrMajor() {
-      this.getSubjectList();
-      //请求平均分
-      this.getAverageScore();
-      this.getGradeNum();
-    },
-  },
-};
+    }
+  }
 </script>
 
 <style>

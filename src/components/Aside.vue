@@ -10,11 +10,11 @@
   >
     <div class="menu-header">
       <div class="user-profile" @click="goToProfile">
-        <el-avatar 
+        <el-avatar
           :size="isCollapse ? 40 : 60"
           :src="user.avatar || defaultAvatar"
           class="user-avatar"
-        ></el-avatar>
+        />
         <div class="user-info" v-show="!isCollapse">
           <h3>{{ user.username || '未知用户' }}</h3>
           <span class="user-role">{{ getRoleName }}</span>
@@ -56,6 +56,19 @@
       </template>
     </el-submenu>
 
+    <el-submenu index="/learning" v-if="user.roleName <= 3">
+      <template slot="title">
+        <i class="el-icon-reading"></i>
+        <span>学习管理导航</span>
+      </template>
+      <el-menu-item index="/score_distribution">成绩分布分析</el-menu-item>
+      <el-menu-item index="/weak_points_analysis">薄弱环节分析</el-menu-item>
+      <el-menu-item index="/learning_plan_management">学习计划管理</el-menu-item>
+      <el-menu-item index="/resource_management">学习资源管理</el-menu-item>
+      <el-menu-item index="/learning_efficiency_analysis">学习效率分析</el-menu-item>
+      <el-menu-item index="/ai_tutoring_management">AI辅导管理</el-menu-item>
+    </el-submenu>
+
     <el-submenu index="/permission" v-if="user.roleName < 2">
       <template slot="title">
         <i class="el-icon-setting"></i>
@@ -74,64 +87,66 @@
 </template>
 
 <script>
-export default {
-  name: "Aside",
-  props: {
-    isCollapse: {
-      type: Boolean,
-      default: false
-    },
-    logoTextShow: {
-      type: Boolean,
-      default: true
-    }
-  },
-  data() {
-    return {
-      defaultAvatar: "http://localhost:9001/sms/file/9df4588dcb844f63b657dd6b95f9379a.jpg",
-      user: localStorage.getItem("user")
-        ? JSON.parse(localStorage.getItem("user"))
-        : {},
-    };
-  },
-  computed: {
-    getRoleName() {
-      switch (this.user.roleName) {
-        case 1:
-          return '系统管理员';
-        case 2:
-          return '管理员';
-        case 3:
-          return '教师';
-        default:
-          return '未知角色';
+  import { getUser } from '@/utils/storage'
+
+  export default {
+    name: 'Aside',
+    props: {
+      isCollapse: {
+        type: Boolean,
+        default: false
+      },
+      logoTextShow: {
+        type: Boolean,
+        default: true
       }
-    }
-  },
-  created() {
-    // 监听窗口大小变化
-    window.addEventListener('resize', this.handleResize);
-    this.handleResize();
-  },
-  beforeDestroy() {
-    // 移除监听器
-    window.removeEventListener('resize', this.handleResize);
-  },
-  methods: {
-    handleResize() {
-      this.$emit('update:isCollapse', window.innerWidth <= 768);
     },
-    goToProfile() {
-      if (this.$route.path !== '/person') {
-        this.$router.push('/person').catch(err => {
-          if (err.name !== 'NavigationDuplicated') {
-            throw err;
-          }
-        });
+    data() {
+      return {
+        defaultAvatar: 'http://localhost:9001/sms/file/9df4588dcb844f63b657dd6b95f9379a.jpg',
+        user: {}
+      }
+    },
+    computed: {
+      getRoleName() {
+        switch (this.user.roleName) {
+        case 1:
+          return '系统管理员'
+        case 2:
+          return '管理员'
+        case 3:
+          return '教师'
+        default:
+          return '未知角色'
+        }
+      }
+    },
+    created() {
+      // 获取用户信息
+      this.user = getUser() || {}
+      // 监听窗口大小变化
+      window.addEventListener('resize', this.handleResize)
+      this.handleResize()
+    },
+    beforeDestroy() {
+      // 移除监听器
+      window.removeEventListener('resize', this.handleResize)
+    },
+    methods: {
+      handleResize() {
+        this.$emit('update:isCollapse', window.innerWidth <= 768)
+      },
+      goToProfile() {
+        if (this.$route.path !== '/person') {
+          this.$router.push('/person').catch(err => {
+            if (err.name !== 'NavigationDuplicated') {
+              throw err
+            }
+          })
+        }
       }
     }
   }
-};
 </script>
 
 <style scoped>

@@ -15,7 +15,7 @@
           v-model="user.username"
           class="login-input"
           prefix-icon="el-icon-user"
-        ></el-input>
+        />
       </el-form-item>
       <el-form-item prop="password">
         <el-input
@@ -25,64 +25,86 @@
           class="login-input"
           prefix-icon="el-icon-lock"
           @keyup.enter.native="login"
-        ></el-input>
+        />
       </el-form-item>
-      <el-button @click="login" type="primary" class="login-button"
-        >登录</el-button
+      <el-button @click="login"
+                 type="primary"
+                 class="login-button"
+      >登录</el-button
       >
     </el-form>
   </div>
 </template>
 
 <script>
-import request from "../utils/request";
-import {loginInfo} from '@/api/login'
-export default {
-  data() {
-    return {
-      user: {
-        username: "",
-        password: "",
-      },
-      rules: {
-        username: [
-          { required: true, message: "用户名不能为空", trigger: "blur" },
-          { min: 1, max: 16, message: "用户名长度在6-16之间", trigger: "blur" },
-        ],
-        password: [
-          { required: true, message: "密码不能为空", trigger: "blur" },
-          { min: 6, max: 16, message: "密码长度在6-16之间", trigger: "blur" },
-        ],
-      },
-    };
-  },
-  methods: {
-    login() {
-      this.$refs["userForm"].validate(async (valid) => {
-        if (valid) {
-          //表单校验合法
-          // 假设在这里进行登录验证
-          if (this.user.username == "") {
-            this.$message.error("用户名不能为空");
-          } else if (this.user.password == "") {
-            this.$message.error("密码不能为空");
-          } else {
-            const res = await loginInfo(this.user)
-            if (res.code == 200) {
-              localStorage.setItem("user", JSON.stringify(res.data)); //将用户信息存入浏览器
-              // console.log(res);
-                this.$router.push("/home");
-                this.$message.success("登录成功");
+  import { loginInfo } from '@/api/login'
+  import { setUser } from '@/utils/storage'
+  export default {
+    data() {
+      return {
+        user: {
+          username: '',
+          password: ''
+        },
+        rules: {
+          username: [
+            { required: true, message: '用户名不能为空', trigger: 'blur' },
+            { min: 1, max: 16, message: '用户名长度在6-16之间', trigger: 'blur' }
+          ],
+          password: [
+            { required: true, message: '密码不能为空', trigger: 'blur' },
+            { min: 6, max: 16, message: '密码长度在6-16之间', trigger: 'blur' }
+          ]
+        }
+      }
+    },
+    methods: {
+      login() {
+        this.$refs['userForm'].validate(async (valid) => {
+          if (valid) {
+            //表单校验合法
+            // 假设在这里进行登录验证
+            if (this.user.username == '') {
+              this.$message.error('用户名不能为空')
+            } else if (this.user.password == '') {
+              this.$message.error('密码不能为空')
+            } else {
+              const res = await loginInfo(this.user)
+              if (res.code == 200) {
+                setUser(res.data) //将用户信息存入浏览器
+
+                // 处理token和refreshToken
+                const { setTokenExpireTime, setRefreshToken, updateToken } = require('@/utils/tokenManager')
+
+                // 如果返回了token过期时间，设置过期时间
+                if (res.data.expiresIn) {
+                  setTokenExpireTime(res.data.expiresIn, true) // expiresIn通常是秒数
+                } else if (res.data.expireTime) {
+                  setTokenExpireTime(res.data.expireTime, false) // expireTime是时间戳
+                }
+
+                // 保存refreshToken（如果返回了）
+                if (res.data.refreshToken) {
+                  setRefreshToken(res.data.refreshToken)
+                }
+
+                // 更新token（如果返回了）
+                if (res.data.token) {
+                  updateToken(res.data.token)
+                }
+
+                this.$router.push('/home')
+                this.$message.success('登录成功')
               } else {
-                this.$message.error(res.msg);
+                this.$message.error(res.msg)
               }
 
+            }
           }
-        }
-      });
-    },
-  },
-};
+        })
+      }
+    }
+  }
 </script>
 
 <style>

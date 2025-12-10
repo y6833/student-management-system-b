@@ -6,8 +6,9 @@
     <div class="chat-messages" ref="messagesContainer">
       <div v-for="(message, index) in messages" :key="index" :class="['message', message.role]">
         <div class="message-avatar">
-          <el-avatar :size="40" :icon="message.role === 'user' ? 'el-icon-user' : 'el-icon-service'" 
-            :class="message.role === 'assistant' ? 'assistant-avatar' : 'user-avatar'" />
+          <el-avatar :size="40"
+                     :icon="message.role === 'user' ? 'el-icon-user' : 'el-icon-service'"
+                     :class="message.role === 'assistant' ? 'assistant-avatar' : 'user-avatar'" />
         </div>
         <div class="message-content">
           <div class="message-text">{{ message.content }}</div>
@@ -24,9 +25,9 @@
         @keyup.enter.native="sendMessage"
         class="chat-textarea"
       />
-      <el-button 
-        type="primary" 
-        :loading="loading" 
+      <el-button
+        type="primary"
+        :loading="loading"
         @click="sendMessage"
         class="send-button"
         :disabled="!inputMessage.trim()"
@@ -38,42 +39,150 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick } from 'vue'
-import SparkApi from '@/utils/sparkApi'
+  import { ref, onMounted, onUnmounted, nextTick } from 'vue'
+  import { ElMessage } from 'element-ui'
+  import SparkApi from '@/utils/sparkApi'
+  import logger from '@/utils/logger'
 
-// 配置信息
-const APPID = '4ffb291a'
-const API_KEY = '886f91b757ff2acf53ec9a8f0fa5692f'
-const API_SECRET = 'ZjJiYTJjOTQwY2M1ZWNiN2Q2MzZiMzBi'
+  // 配置信息 - 从环境变量读取
+  const APPID = process.env.VUE_APP_SPARK_APPID || ''
+  const API_KEY = process.env.VUE_APP_SPARK_API_KEY || ''
+  const API_SECRET = process.env.VUE_APP_SPARK_API_SECRET || ''
 
-const sparkApi = new SparkApi(APPID, API_KEY, API_SECRET)
-const messages = ref([])
-const inputMessage = ref('')
-const loading = ref(false)
-const ws = ref(null)
-const messagesContainer = ref(null)
+  const sparkApi = new SparkApi(APPID, API_KEY, API_SECRET)
+  const messages = ref([])
+  const inputMessage = ref('')
+  const loading = ref(false)
+  const isConnected = ref(false)
+  const reconnectStatus = ref('')
+  const messagesContainer = ref(null)
 
-// 处理接收到的消息
-const handleMessage = (data) => {
-  if (data.header.code !== 0) {
-    console.error('Error:', data.header.message)
-    loading.value = false
-    return
-  }
+  // 处理接收到的消息
+  const handleMessage = (data) => {
+    if (data.header.code !== 0) {
+      logger.error('WebSocket消息错误', data.header.message)
+      ElMessage.error(`消息错误: ${data.header.message || '未知错误'}`)
+      loading.value = false
+      return
+    }
 
-  // 从返回的数据中提取文本内容
-  const text = data.payload.choices.text[0].content
-  if (text) {
-    const lastMessage = messages.value[messages.value.length - 1]
-    if (lastMessage && lastMessage.role === 'assistant') {
-      lastMessage.content += text
-    } else {
-      messages.value.push({
-        role: 'assistant',
-        content: text
+    // 从返回的数据中提取文本内容
+    const text = data.payload?.choices?.text?.[0]?.content
+    if (text) {
+      const lastMessage = messages.value[messages.value.length - 1]
+      if (lastMessage && lastMessage.role === 'assistant') {
+        lastMessage.content += text
+      } else {
+        messages.value.push({
+          role: 'assistant',
+          content: text
+        })
+      }
+
+      // 滚动到底部
+      nextTick(() => {
+        if (messagesContainer.value) {
+          messagesContainer.value.scrollTop = messagesContainer.value.scrollHeight
+        }
       })
     }
-    
+
+    // 如果是最后一条消息
+    if (data.header.status === 2) {
+      loading.value = false
+    }
+  }
+
+  // 处理连接错误
+  const handleError = (error) => {
+    logger.error('WebSocket错误', error)
+    loading.value = false
+    isConnected.value = false
+    ElMessage.error('连接错误，正在尝试重连...')
+  }
+
+  // 处理连接关闭
+  const handleClose = (event) => {
+    logger.warn('WebSocket连接已关闭', event)
+    loading.value = false
+    isConnected.value = false
+    reconnectStatus.value = ''
+  }
+
+  // 处理重连成功
+  const handleReconnect = () => {
+    logger.info('WebSocket重连成功')
+    isConnected.value = true
+    reconnectStatus.value = ''
+    ElMessage.success('连接已恢复')
+  }
+
+  // 初始化WebSocket连接
+  const initConnection = () => {
+    if (!APPID || !API_KEY || !API_SECRET) {
+      ElMessage.error('API配置不完整，请检查环境变量')
+      return
+    }
+
+    sparkApi.createConnection(
+      handleMessage,
+      handleError,
+      handleClose,
+      handleReconnect
+    )
+
+    // 等待连接建立
+    const checkConnection = () => {
+      if (sparkApi.isConnected()) {
+        isConnected.value = true
+        logger.info('WebSocket连接已建立')
+      } else {
+        setTimeout(checkConnection, 100)
+      }
+    }
+    checkConnection()
+  }
+
+  // 发送消息
+  const sendMessage = async () => {
+    if (!inputMessage.value.trim() || loading.value) return
+
+    loading.value = true
+    messages.value.push({
+      role: 'user',
+      content: inputMessage.value
+    })
+
+    // 如果没有连接，先建立连接
+    if (!sparkApi.isConnected()) {
+      reconnectStatus.value = '正在连接...'
+      initConnection()
+
+      // 等待连接建立（最多等待5秒）
+      let waitTime = 0
+      while (!sparkApi.isConnected() && waitTime < 5000) {
+        await new Promise(resolve => setTimeout(resolve, 100))
+        waitTime += 100
+      }
+
+      if (!sparkApi.isConnected()) {
+        ElMessage.error('连接失败，请稍后重试')
+        loading.value = false
+        reconnectStatus.value = '连接失败'
+        return
+      }
+    }
+
+    // 发送消息
+    const success = sparkApi.sendMessage(inputMessage.value)
+    if (!success) {
+      ElMessage.warning('消息发送失败，正在重试...')
+      reconnectStatus.value = '正在重连...'
+    }
+
+    // 清空输入
+    inputMessage.value = ''
+
     // 滚动到底部
     nextTick(() => {
       if (messagesContainer.value) {
@@ -82,69 +191,15 @@ const handleMessage = (data) => {
     })
   }
 
-  // 如果是最后一条消息
-  if (data.header.status === 2) {
-    loading.value = false
-  }
-}
-
-// 发送消息
-const sendMessage = async () => {
-  if (!inputMessage.value.trim() || loading.value) return
-
-  loading.value = true
-  messages.value.push({
-    role: 'user',
-    content: inputMessage.value
+  // 组件挂载时初始化连接
+  onMounted(() => {
+    initConnection()
   })
 
-  // 如果没有连接或连接已关闭，创建新连接
-  if (!ws.value || ws.value.readyState !== WebSocket.OPEN) {
-    ws.value = sparkApi.createConnection(
-      handleMessage,
-      (error) => {
-        console.error('WebSocket error:', error)
-        loading.value = false
-      },
-      () => {
-        console.log('WebSocket connection closed')
-        loading.value = false
-      }
-    )
-
-    // 等待连接建立
-    await new Promise((resolve) => {
-      const checkConnection = () => {
-        if (ws.value.readyState === WebSocket.OPEN) {
-          resolve()
-        } else {
-          setTimeout(checkConnection, 100)
-        }
-      }
-      checkConnection()
-    })
-  }
-
-  // 发送消息
-  sparkApi.sendMessage(ws.value, inputMessage.value)
-
-  // 清空输入
-  inputMessage.value = ''
-
-  // 滚动到底部
-  nextTick(() => {
-    if (messagesContainer.value) {
-      messagesContainer.value.scrollTop = messagesContainer.value.scrollHeight
-    }
+  // 组件卸载时关闭连接
+  onUnmounted(() => {
+    sparkApi.close()
   })
-}
-
-// 组件卸载时关闭连接
-onUnmounted(() => {
-  if (ws.value) {
-    ws.value.close()
-  }
-})
 </script>
 
 <style lang="scss" scoped>
@@ -162,7 +217,7 @@ onUnmounted(() => {
   padding: 16px 24px;
   background: #fff;
   border-bottom: 1px solid #e4e7ed;
-  
+
   h2 {
     margin: 0;
     font-size: 18px;
@@ -195,10 +250,10 @@ onUnmounted(() => {
   display: flex;
   align-items: flex-start;
   margin-bottom: 24px;
-  
+
   &.user {
     flex-direction: row-reverse;
-    
+
     .message-content {
       margin-right: 12px;
       margin-left: 0;
@@ -222,12 +277,12 @@ onUnmounted(() => {
 
 .message-avatar {
   flex-shrink: 0;
-  
+
   .assistant-avatar {
     background: #409eff;
     color: #fff;
   }
-  
+
   .user-avatar {
     background: #67c23a;
     color: #fff;
@@ -266,7 +321,7 @@ onUnmounted(() => {
     font-size: 14px;
     padding: 12px;
     line-height: 1.6;
-    
+
     &:focus {
       box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
     }

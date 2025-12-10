@@ -6,15 +6,21 @@
     </div>
 
     <div class="video-section">
-      <el-button class="nav-button prev-button" @click="upSlide" icon="el-icon-arrow-left" circle></el-button>
-      
+      <el-button class="nav-button prev-button"
+                 @click="upSlide"
+                 icon="el-icon-arrow-left"
+                 circle/>
+
       <div class="carousel-container">
-        <carousel :per-page="1" :navigate-to="currentIndex" :mouse-drag="true" :pagination="true">
+        <carousel :per-page="1"
+                  :navigate-to="currentIndex"
+                  :mouse-drag="true"
+                  :pagination="true">
           <slide v-for="(video, index) in videos" :key="index">
             <div class="video-wrapper">
-              <video 
-                v-if="index == currentIndex" 
-                :src="video" 
+              <video
+                v-if="index == currentIndex"
+                :src="video"
                 controls
                 class="video-player"
               ></video>
@@ -22,8 +28,11 @@
           </slide>
         </carousel>
       </div>
-      
-      <el-button class="nav-button next-button" @click="nextSlide" icon="el-icon-arrow-right" circle></el-button>
+
+      <el-button class="nav-button next-button"
+                 @click="nextSlide"
+                 icon="el-icon-arrow-right"
+                 circle/>
     </div>
 
     <div class="features-section">
@@ -55,47 +64,47 @@
 </template>
 
 <script>
-import { Carousel, Slide } from "vue-carousel";
-import { getPage } from "@/api/files";
-export default {
-  components: {
-    Carousel,
-    Slide,
-  },
-  name: "Home",
-  data() {
-    return {
-      videos: [],
-      currentIndex: 0,
-    };
-  },
-  created() {
-    this.getVideoList();
-  },
-  methods: {
-    async getVideoList() {
-      const params = {
-        pageNum: 1,
-        pageSize: 10,
-        name: "",
-        type: "mp4",
-      };
-      const res = await getPage(params);
-      if (res.code == 200) {
-        res.data.records.forEach(element => {
-          this.videos.push(element.url);
-        });
-        // console.log(this.videos);
+  import { Carousel, Slide } from 'vue-carousel'
+  import { getPage } from '@/api/files'
+  export default {
+    components: {
+      Carousel,
+      Slide
+    },
+    name: 'Home',
+    data() {
+      return {
+        videos: [],
+        currentIndex: 0
       }
     },
-    nextSlide() {
-      this.currentIndex = (this.currentIndex + 1) % this.videos.length;
+    created() {
+      this.getVideoList()
     },
-    upSlide() {
-      this.currentIndex = (this.currentIndex - 1) % this.videos.length;
-    },
-  },
-};
+    methods: {
+      async getVideoList() {
+        const params = {
+          pageNum: 1,
+          pageSize: 10,
+          name: '',
+          type: 'mp4'
+        }
+        const res = await getPage(params)
+        if (res.code == 200) {
+          res.data.records.forEach(element => {
+            this.videos.push(element.url)
+          })
+        // console.log(this.videos);
+        }
+      },
+      nextSlide() {
+        this.currentIndex = (this.currentIndex + 1) % this.videos.length
+      },
+      upSlide() {
+        this.currentIndex = (this.currentIndex - 1) % this.videos.length
+      }
+    }
+  }
 </script>
 
 <style lang="scss" scoped>
@@ -109,7 +118,7 @@ export default {
   text-align: center;
   margin-bottom: 40px;
   padding: 40px 0;
-  
+
   .welcome-title {
     font-size: 36px;
     color: #2c3e50;
@@ -119,7 +128,7 @@ export default {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  
+
   .welcome-subtitle {
     font-size: 18px;
     color: #666;
@@ -133,7 +142,7 @@ export default {
   align-items: center;
   margin-bottom: 40px;
   padding: 20px;
-  
+
   .carousel-container {
     width: 800px;
     margin: 0 20px;
@@ -142,10 +151,10 @@ export default {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     overflow: hidden;
   }
-  
+
   .video-wrapper {
     padding: 20px;
-    
+
     .video-player {
       width: 100%;
       border-radius: 4px;
@@ -158,15 +167,15 @@ export default {
   height: 40px;
   padding: 0;
   font-size: 16px;
-  
+
   &:hover {
     transform: scale(1.1);
   }
-  
+
   &.prev-button {
     margin-right: 10px;
   }
-  
+
   &.next-button {
     margin-left: 10px;
   }
@@ -174,7 +183,7 @@ export default {
 
 .features-section {
   padding: 40px 0;
-  
+
   .feature-card {
     background: #fff;
     padding: 30px;
@@ -183,24 +192,24 @@ export default {
     transition: all 0.3s;
     height: 100%;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    
+
     &:hover {
       transform: translateY(-5px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
     }
-    
+
     .feature-icon {
       font-size: 48px;
       color: #1890ff;
       margin-bottom: 20px;
     }
-    
+
     h3 {
       font-size: 20px;
       color: #2c3e50;
       margin-bottom: 10px;
     }
-    
+
     p {
       color: #666;
       margin: 0;
@@ -213,18 +222,18 @@ export default {
 ::v-deep .VueCarousel-pagination {
   .VueCarousel-dot {
     margin-top: 20px;
-    
+
     button {
       width: 8px !important;
       height: 8px !important;
       border-radius: 50% !important;
       background-color: #d9d9d9 !important;
-      
+
       &:focus {
         outline: none;
       }
     }
-    
+
     &.VueCarousel-dot--active button {
       background-color: #1890ff !important;
     }

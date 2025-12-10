@@ -37,46 +37,54 @@
 </template>
 
 <script>
-export default {
-  name: "Header",
-  props: {
-    collapseBtnClass: String,
-    collapse: Boolean,
-  },
-  data() {
-    return {
-      // currentPathName:''
-      defaultAvatar: "https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
-      user: localStorage.getItem("user")
-        ? JSON.parse(localStorage.getItem("user"))
-        : {},
-    };
-  },
-  watch: {
-    // '$route':function(){
-    //   this.currentPathName = localStorage.getItem('currentPathName')
-    // }
+  import { getUser } from '@/utils/storage'
 
-    currentPathName(newVal, oldVal) {
-      // console.log(newVal);
+  export default {
+    name: 'Header',
+    props: {
+      collapseBtnClass: String,
+      collapse: Boolean
     },
-  },
-  computed: {
-    currentPathName() {
-      return this.$store.state.currentPathName; //需要监听的数据
+    data() {
+      return {
+        // currentPathName:''
+        defaultAvatar: 'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png',
+        user: getUser() || {}
+      }
     },
-  },
-  methods: {
-    callParentFunction() {
-      this.$emit("callParentFunction"); //调用父组件的方法
+    watch: {
+      // '$route':function(){
+      //   this.currentPathName = localStorage.getItem('currentPathName')
+      // }
+
+      currentPathName(_newVal, _oldVal) {
+      // console.log(_newVal);
+      }
     },
-    logout() {
-      this.$router.push("/login");
-      localStorage.removeItem("user");
-      this.$message.success("退出成功");
+    computed: {
+      currentPathName() {
+        return this.$store.state.currentPathName //需要监听的数据
+      }
     },
-  },
-};
+    methods: {
+      callParentFunction() {
+        this.$emit('callParentFunction') //调用父组件的方法
+      },
+      logout() {
+        // 清除用户信息和token
+        const { clearUser } = require('@/utils/storage')
+        const { clearToken } = require('@/utils/tokenManager')
+        clearUser()
+        clearToken()
+
+        // 触发store的登出action
+        this.$store.dispatch('logout')
+
+        this.$router.push('/login')
+        this.$message.success('退出成功')
+      }
+    }
+  }
 </script>
 
 <style lang="scss" scoped>
@@ -109,7 +117,7 @@ export default {
   color: #666;
   transition: all 0.3s;
   border-radius: 8px;
-  
+
   &::before {
     content: "\e7bd";  /* 使用element-ui的图标 */
     font-family: "element-icons" !important;
@@ -117,11 +125,11 @@ export default {
     display: inline-block;
     transition: transform 0.3s;
   }
-  
+
   &.el-icon-s-unfold::before {
     transform: rotate(180deg);
   }
-  
+
   &:hover {
     color: #1890ff;
     background: rgba(24, 144, 255, 0.1);
@@ -131,15 +139,15 @@ export default {
 .breadcrumb {
   display: inline-block;
   margin-left: 8px;
-  
+
   ::v-deep .el-breadcrumb__inner {
     color: #666;
     font-size: 14px;
-    
+
     &.is-link {
       color: #1890ff;
       font-weight: 500;
-      
+
       &:hover {
         color: #40a9ff;
       }
@@ -158,11 +166,11 @@ export default {
   align-items: center;
   padding: 0 8px;
   transition: all 0.3s;
-  
+
   &:hover {
     background: rgba(0, 0, 0, 0.02);
   }
-  
+
   .useravatar {
     width: 36px;
     height: 36px;
@@ -171,26 +179,26 @@ export default {
     border: 2px solid #fff;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     transition: all 0.3s;
-    
+
     &:hover {
       transform: scale(1.05);
     }
   }
-  
+
   .username {
     font-size: 14px;
     color: #333;
     margin-right: 4px;
     font-weight: 500;
   }
-  
+
   .el-icon-arrow-down {
     font-size: 12px;
     color: #999;
     margin-left: 4px;
     transition: all 0.3s;
   }
-  
+
   &:hover .el-icon-arrow-down {
     transform: rotate(180deg);
   }
@@ -202,33 +210,33 @@ export default {
   border-radius: 8px !important;
   border: none !important;
   box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1) !important;
-  
+
   ::v-deep .el-dropdown-menu__item {
     padding: 8px 16px !important;
     border-radius: 6px;
     margin: 2px 0;
-    
+
     &:hover {
       background: rgba(24, 144, 255, 0.1) !important;
     }
   }
-  
+
   .dropdown-link {
     display: flex;
     align-items: center;
     text-decoration: none;
     color: #333;
     font-size: 14px;
-    
+
     i {
       margin-right: 8px;
       font-size: 16px;
       color: #666;
     }
-    
+
     &:hover {
       color: #1890ff;
-      
+
       i {
         color: #1890ff;
       }

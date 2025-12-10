@@ -6,7 +6,7 @@
         placeholder="请输入名称"
         suffix-icon="el-icon-search"
         v-model="name"
-      ></el-input>
+      />
       <el-select
         v-model="fileType"
         placeholder="文件类型"
@@ -17,23 +17,35 @@
           :key="index"
           :label="item"
           :value="item"
-        ></el-option>
+        />
       </el-select>
       <el-button type="primary" @click="load" :disabled="!authority.includes(4)">搜索</el-button>
       <el-button type="warning" @click="reset">重置</el-button>
     </div>
     <div style="margin: 10px 0">
       <el-upload
-        action="http://localhost:9001/sms/file/upload"
+        :action="uploadAction"
+        :headers="uploadHeaders"
         :show-file-list="false"
         :on-success="handleFileUploadSuccess"
+        :on-error="handleUploadError"
+        :before-upload="beforeUpload"
+        :on-progress="handleUploadProgress"
+        :with-credentials="false"
         style="display: inline-block"
       >
         <el-button type="primary"
-        :disabled="!authority.includes(1)"
-          >上传文件<i class="el-icon-top" style="margin-left: 5px;"></i
+                   :disabled="!authority.includes(1) || uploading"
+        >上传文件<i class="el-icon-top" style="margin-left: 5px;"></i
         ></el-button>
       </el-upload>
+      <el-progress
+        v-if="uploading"
+        :percentage="uploadProgress"
+        :stroke-width="4"
+        style="width: 200px; margin-left: 10px; display: inline-block"
+        status="active"
+      />
       <el-popconfirm
         style="margin-left: 10px"
         confirm-button-text="确定"
@@ -43,9 +55,10 @@
         title="您确定要删除这些内容吗？"
         @confirm="delBatch"
       >
-        <el-button type="danger" slot="reference"
-        :disabled="!authority.includes(2)"
-          >批量删除<i class="el-icon-remove-outline" style="margin-left: 5px;"></i
+        <el-button type="danger"
+                   slot="reference"
+                   :disabled="!authority.includes(2)"
+        >批量删除<i class="el-icon-remove-outline" style="margin-left: 5px;"></i
         ></el-button>
       </el-popconfirm>
     </div>
@@ -58,16 +71,17 @@
       :header-cell-calss-name="'headerBg'"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column type="selection" width="55"></el-table-column>
-      <el-table-column prop="id" label="ID" width="80"></el-table-column>
-      <el-table-column prop="name" label="文件名称"></el-table-column>
-      <el-table-column prop="type" label="文件类型"></el-table-column>
-      <el-table-column prop="size" label="文件大小(kb)"></el-table-column>
+      <el-table-column type="selection" width="55"/>
+      <el-table-column prop="id" label="ID" width="80"/>
+      <el-table-column prop="name" label="文件名称"/>
+      <el-table-column prop="type" label="文件类型"/>
+      <el-table-column prop="size" label="文件大小(kb)"/>
       <el-table-column label="下载">
         <template slot-scope="scope">
-          <el-button type="primary" @click="download(scope.row.url)"
-          :disabled="!authority.includes(6)"
-            >下载</el-button
+          <el-button type="primary"
+                     @click="download(scope.row.url)"
+                     :disabled="!authority.includes(6)"
+          >下载</el-button
           >
         </template>
       </el-table-column>
@@ -78,7 +92,7 @@
             active-color="#13ce66"
             inactive-color="#ccc"
             @change="changeEnable(scope.row)"
-          ></el-switch>
+          />
         </template>
       </el-table-column>
       <el-table-column label="操作" width="200" align="center">
@@ -92,9 +106,10 @@
             title="您确定要删除吗？"
             @confirm="handleDelete(scope.row.id)"
           >
-            <el-button type="danger" slot="reference"
-            :disabled="!authority.includes(2)"
-              >删除<i class="el-icon-remove-outline"></i
+            <el-button type="danger"
+                       slot="reference"
+                       :disabled="!authority.includes(2)"
+            >删除<i class="el-icon-remove-outline"></i
             ></el-button>
           </el-popconfirm>
         </template>
@@ -144,7 +159,7 @@
           >
             <label for="myCheckbox" style="display: none"></label>
           </el-checkbox>
-          <video :src="item.url" class="teaAvatar" />
+          <video :src="item.url" class="teaAvatar" ></video>
 
         </el-card>
       </el-col>
@@ -159,69 +174,82 @@
         :page-size="pageSize"
         layout="total, sizes, prev, pager, next, jumper"
         :total="total"
-      >
-      </el-pagination>
+      />
     </div>
   </div>
 </template>
 
 <script>
-import {
-  getPage,
-  deleteFile,
-  deleteFiles,
-  updateFileStatus,
-  getFiletypeList,
-} from "@/api/files";
-import {getUserPermission} from "@/api/userpermission";
-export default {
-  name: "File",
-  data() {
-    return {
-      tableData: [],
-      imageIf: false,
-      videoIf:false,
-      fileType: "",
-      fileTypeList: [],
-      imagefile: ["jpeg", "png", "gif", "bmp", "jpg"],
-      videofile:["mp4","mp3","wav"],
-      name: "",
-      multipleSelection: [],
-      pageNum: 1,
-      pageSize: 10,
-      total: 0,
-      authority:[]//权限
-    };
-  },
-  created() {
-    this.load();
-    this.getfiletypelist();
-        //获取权限
-        this.getauthority();
-  },
-  methods: {
-    async load() {
-      this.tableData = [];
-      const params = {
-        pageNum: this.pageNum,
-        pageSize: this.pageSize,
-        name: this.name,
-        type: this.fileType,
-      };
-      const res = await getPage(params);
-      if (res.code == 200) {
-        this.tableData = res.data.records;
-        this.total = res.data.total;
-        if (this.imagefile.includes(this.fileType)) {
-          this.imageIf = true;
-        }else{
-          this.imageIf = false;
+  import {
+    getPage,
+    deleteFile,
+    deleteFiles,
+    updateFileStatus,
+    getFiletypeList
+  } from '@/api/files'
+  import { getUserPermission } from '@/api/userpermission'
+  import { getToken } from '@/utils/tokenManager'
+  import logger from '@/utils/logger'
+  export default {
+    name: 'File',
+    data() {
+      return {
+        tableData: [],
+        imageIf: false,
+        videoIf:false,
+        fileType: '',
+        fileTypeList: [],
+        imagefile: ['jpeg', 'png', 'gif', 'bmp', 'jpg'],
+        videofile:['mp4','mp3','wav'],
+        name: '',
+        multipleSelection: [],
+        pageNum: 1,
+        pageSize: 10,
+        total: 0,
+        authority:[],//权限
+        uploading: false,
+        uploadProgress: 0
+      }
+    },
+    created() {
+      this.load()
+      this.getfiletypelist()
+      //获取权限
+      this.getauthority()
+    },
+    computed: {
+      uploadAction() {
+        const base = process.env.VUE_APP_BASE_URL || 'http://localhost:9001/sms'
+        return `${base}/file/upload`
+      },
+      uploadHeaders() {
+        const token = getToken()
+        return token ? { token } : {}
+      }
+    },
+    methods: {
+      async load() {
+        this.tableData = []
+        const params = {
+          pageNum: this.pageNum,
+          pageSize: this.pageSize,
+          name: this.name,
+          type: this.fileType
         }
-        if (this.videofile.includes(this.fileType)) {
-          this.videoIf = true;
-        }else{
-          this.videoIf = false;
-        }
+        const res = await getPage(params)
+        if (res.code == 200) {
+          this.tableData = res.data.records
+          this.total = res.data.total
+          if (this.imagefile.includes(this.fileType)) {
+            this.imageIf = true
+          } else {
+            this.imageIf = false
+          }
+          if (this.videofile.includes(this.fileType)) {
+            this.videoIf = true
+          } else {
+            this.videoIf = false
+          }
 
         // if (this.fileType == "") {
         //   this.tableData = res.data.records;
@@ -237,85 +265,118 @@ export default {
         //   }
         //   this.total = this.tableData.length
         // }
-      }
-    },
+        }
+      },
+      //获取权限列表
+      async getauthority(){
+        const { getUser } = require('@/utils/storage')
+        const user = getUser()
         //获取权限列表
-        async getauthority(){
-     let user = JSON.parse(localStorage.getItem("user"))
-     //获取权限列表
-     const props={
-      roleId:user.roleId
-     }
-     const res = await getUserPermission(props);
-     if(res.code == 200){
-      this.authority = res.data
-     }
-    },
-    async getfiletypelist() {
-      const res = await getFiletypeList();
-      if (res.code == 200) {
-        this.fileTypeList = res.data;
-      }
-    },
-    //启用
-    async changeEnable(data) {
-      const res = await updateFileStatus(data);
-      if (res.code == 200) {
-        this.$message.success("操作成功");
-      }
-      this.reset();
-    },
+        const props = {
+          roleId:user.roleId
+        }
+        const res = await getUserPermission(props)
+        if (res.code == 200){
+          this.authority = res.data
+        }
+      },
+      async getfiletypelist() {
+        const res = await getFiletypeList()
+        if (res.code == 200) {
+          this.fileTypeList = res.data
+        }
+      },
+      //启用
+      async changeEnable(data) {
+        const res = await updateFileStatus(data)
+        if (res.code == 200) {
+          this.$message.success('操作成功')
+        }
+        this.reset()
+      },
 
-    async handleDelete(id) {
-      const res = await deleteFile(id);
-      if (res.code === "200") {
-        this.$message.success("删除成功");
-        this.load();
-      } else {
-        this.$message.error("删除失败！");
-      }
-      this.reset();
-    },
-    async delBatch() {
-      let ids = this.multipleSelection.map((v) => v.id); //把对象数组转化为id数组【1,2,3】
-      const res = await deleteFiles(ids);
-      if (res.code === "200") {
-        this.$message.success("批量删除成功!");
-        this.load();
-      } else {
-        this.$message.error("批量删除失败！");
-      }
-      this.reset();
-    },
-    handleSelectionChange(val) {
-      this.multipleSelection = val;
-    },
-    reset() {
-      this.name = "";
-      this.fileType = "";
-      this.imageIf = false;
-      this.videoIf = false;
-      this.getfiletypelist();
-      this.load();
-    },
+      async handleDelete(id) {
+        const res = await deleteFile(id)
+        if (res.code === '200') {
+          this.$message.success('删除成功')
+          this.load()
+        } else {
+          this.$message.error('删除失败！')
+        }
+        this.reset()
+      },
+      async delBatch() {
+        const ids = this.multipleSelection.map((v) => v.id) //把对象数组转化为id数组【1,2,3】
+        const res = await deleteFiles(ids)
+        if (res.code === '200') {
+          this.$message.success('批量删除成功!')
+          this.load()
+        } else {
+          this.$message.error('批量删除失败！')
+        }
+        this.reset()
+      },
+      handleSelectionChange(val) {
+        this.multipleSelection = val
+      },
+      reset() {
+        this.name = ''
+        this.fileType = ''
+        this.imageIf = false
+        this.videoIf = false
+        this.getfiletypelist()
+        this.load()
+      },
 
-    handleSizeChange(pageSize) {
-      this.pageSize = pageSize;
-      this.load();
-    },
-    handleCurrentChange(pageNum) {
-      this.pageNum = pageNum;
-      this.load();
-    },
-    handleFileUploadSuccess(res) {
-      // console.log(res);
-      this.load();
-    },
-    download(url) {
-      window.open(url);
-    },
-  },
-};
+      handleSizeChange(pageSize) {
+        this.pageSize = pageSize
+        this.load()
+      },
+      handleCurrentChange(pageNum) {
+        this.pageNum = pageNum
+        this.load()
+      },
+      beforeUpload(file) {
+        const maxSizeMB = 50
+        const allowedTypes = ['image/', 'video/', 'application/pdf', 'application/zip']
+
+        const isAllowed = allowedTypes.some(type => file.type.startsWith(type) || file.type === type)
+        if (!isAllowed) {
+          this.$message.error('不支持的文件类型')
+          return false
+        }
+
+        if (file.size / 1024 / 1024 > maxSizeMB) {
+          this.$message.error(`文件大小不能超过 ${maxSizeMB}MB`)
+          return false
+        }
+
+        this.uploading = true
+        this.uploadProgress = 0
+        return true
+      },
+      handleUploadProgress(event) {
+        this.uploadProgress = Math.round(event.percent)
+      },
+      handleUploadError(error) {
+        this.uploading = false
+        logger.error('文件上传失败', error)
+        this.$message.error('文件上传失败，请重试')
+      },
+      handleFileUploadSuccess(res) {
+        this.uploading = false
+        if (res && (res.code === 200 || res.code === '200')) {
+          this.$message.success('上传成功')
+        } else {
+          this.$message.warning(res?.msg || '上传完成，但未返回成功状态')
+        }
+        this.load()
+      },
+      download(url) {
+        window.open(url)
+      }
+    }
+  }
 </script>
 
 <style scoped>

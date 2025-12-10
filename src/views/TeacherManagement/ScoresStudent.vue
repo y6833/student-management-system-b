@@ -22,7 +22,7 @@
           </div>
         </div>
         <!-- 实时时间 -->
-        <Realtime class="realtime"></Realtime>
+        <Realtime class="realtime"/>
       </div>
 
       <!-- 基本信息 -->
@@ -34,7 +34,7 @@
               :src="defaultAvatar"
               :preview-src-list="[defaultAvatar]"
               fit="fill"
-            ></el-image>
+            />
           </div>
         </div>
 
@@ -82,7 +82,7 @@
               v-for="subject in examSubjects"
               :key="subject"
               :label="subject"
-            ></el-radio-button>
+            />
           </el-radio-group>
         </div>
         <!-- 图一 -->
@@ -113,110 +113,110 @@
     </div>
   </div>
 </template>
-    
+
     <script>
-import {
-  getSubRank,
-  getSubjectListByExamNameAndGradeAndMajor,
-} from "@/api/scores";
-import { getStuById } from "@/api/student";
-import { getUser } from "@/api/user";
-import RankingPreviousExamsChart from "@/components/fig/RankingPreviousExamsChart.vue";
-import ExamcompareChart from "@/components/fig/ExamcompareChart.vue";
-import StudentRadarChart from "@/components/fig/StudentRadarChart.vue";
-import PreviousExamScores from "@/components/fig/PreviousExamScores.vue";
+  import {
+    getSubRank,
+    getSubjectListByExamNameAndGradeAndMajor
+  } from '@/api/scores'
+  import { getStuById } from '@/api/student'
+  import { getUser } from '@/api/user'
+  import RankingPreviousExamsChart from '@/components/fig/RankingPreviousExamsChart.vue'
+  import ExamcompareChart from '@/components/fig/ExamcompareChart.vue'
+  import StudentRadarChart from '@/components/fig/StudentRadarChart.vue'
+  import PreviousExamScores from '@/components/fig/PreviousExamScores.vue'
 
-import Realtime from "@/components/Realtime.vue";
+  import Realtime from '@/components/Realtime.vue'
 
-export default {
-  components: {
-    Realtime,
-    ExamcompareChart,
-    StudentRadarChart,
-    RankingPreviousExamsChart,
-    PreviousExamScores,
-  },
-  data() {
-    return {
-      defaultAvatar: "http://localhost:9001/sms/file/9df4588dcb844f63b657dd6b95f9379a.jpg",
-      examValue: "", //考试名称
-      studentValue: "", //学生id
-      studentName: "", //学生姓名
-      choiceSubject: "总分", //选择的科目，默认为空
-      TableData: [], //各班级科目的平均成绩列表
-      examSubjects: [], //考试科目列表
-      subRankList: [],
-      total: 0,
-      pageNum: 1,
-      pageSize: 20,
-      student: {},
-    };
-  },
-  created() {
-    this.getURLData();
-    this.getSubRank();
-  },
-  methods: {
-    getURLData() {
-      // 获取URL中的查询字符串
-      const queryString = window.location.search;
-
-      // 使用URLSearchParams对象解析查询字符串
-      const urlParams = new URLSearchParams(queryString);
-
-      // 获取exam和grade的值
-      const exam = urlParams.get("exam");
-      const studentId = urlParams.get("studentId");
-      this.studentValue = studentId;
-      this.examValue = exam;
-      this.getStudentNameById(this.studentValue);
-      this.getStudentAvatarById(this.studentValue);
+  export default {
+    components: {
+      Realtime,
+      ExamcompareChart,
+      StudentRadarChart,
+      RankingPreviousExamsChart,
+      PreviousExamScores
     },
-    async getStudentAvatarById(id) {
-      //获取用户信息
-      const params = {
-        id: id,
-      };
-      const res = await getUser(params);
-      if (res.code == 200) {
-        this.defaultAvatar = res.data.avatar;
+    data() {
+      return {
+        defaultAvatar: 'http://localhost:9001/sms/file/9df4588dcb844f63b657dd6b95f9379a.jpg',
+        examValue: '', //考试名称
+        studentValue: '', //学生id
+        studentName: '', //学生姓名
+        choiceSubject: '总分', //选择的科目，默认为空
+        TableData: [], //各班级科目的平均成绩列表
+        examSubjects: [], //考试科目列表
+        subRankList: [],
+        total: 0,
+        pageNum: 1,
+        pageSize: 20,
+        student: {}
       }
     },
-    async getStudentNameById(id) {
-      const res = await getStuById(id);
-      if (res.code == 200) {
-        this.student = res.data;
-        this.studentName = res.data.name;
-        this.getSubjectList();
-      }
+    created() {
+      this.getURLData()
+      this.getSubRank()
     },
-    async getSubRank() {
-      const params = {
-        examValue: this.examValue,
-        studentValue: this.studentValue,
-      };
-      const res = await getSubRank(params);
-      if (res.code == 200) {
-        this.subRankList = res.data;
+    methods: {
+      getURLData() {
+        // 获取URL中的查询字符串
+        const queryString = window.location.search
+
+        // 使用URLSearchParams对象解析查询字符串
+        const urlParams = new URLSearchParams(queryString)
+
+        // 获取exam和grade的值
+        const exam = urlParams.get('exam')
+        const studentId = urlParams.get('studentId')
+        this.studentValue = studentId
+        this.examValue = exam
+        this.getStudentNameById(this.studentValue)
+        this.getStudentAvatarById(this.studentValue)
+      },
+      async getStudentAvatarById(id) {
+        //获取用户信息
+        const params = {
+          id: id
+        }
+        const res = await getUser(params)
+        if (res.code == 200) {
+          this.defaultAvatar = res.data.avatar
+        }
+      },
+      async getStudentNameById(id) {
+        const res = await getStuById(id)
+        if (res.code == 200) {
+          this.student = res.data
+          this.studentName = res.data.name
+          this.getSubjectList()
+        }
+      },
+      async getSubRank() {
+        const params = {
+          examValue: this.examValue,
+          studentValue: this.studentValue
+        }
+        const res = await getSubRank(params)
+        if (res.code == 200) {
+          this.subRankList = res.data
+        }
+      },
+      //选择考试
+      async getSubjectList() {
+        const params = {
+          examValue: this.examValue,
+          gradeValue: this.student.grade,
+          majorValue: this.student.major
+        }
+        const res5 = await getSubjectListByExamNameAndGradeAndMajor(params) // 获取考试科目
+        if (res5.code == 200) {
+          this.examSubjects = res5.data
+          this.examSubjects.unshift('总分')
+        }
       }
-    },
-    //选择考试
-    async getSubjectList() {
-      const params = {
-        examValue: this.examValue,
-        gradeValue: this.student.grade,
-        majorValue: this.student.major,
-      };
-      const res5 = await getSubjectListByExamNameAndGradeAndMajor(params); // 获取考试科目
-      if (res5.code == 200) {
-        this.examSubjects = res5.data;
-        this.examSubjects.unshift("总分");
-      }
-    },
-  },
-};
+    }
+  }
 </script>
-    
+
     <style>
 /* body {
       background-color: #edf0f5;

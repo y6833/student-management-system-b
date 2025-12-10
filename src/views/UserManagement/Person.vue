@@ -10,11 +10,11 @@
             :on-success="updataAvatar"
           >
             <div class="avatar-wrapper">
-              <el-avatar 
+              <el-avatar
                 :size="100"
                 :src="userform.avatar || defaultAvatar"
                 class="user-avatar"
-              ></el-avatar>
+              />
               <div class="avatar-overlay">
                 <i class="el-icon-camera"></i>
               </div>
@@ -25,9 +25,9 @@
           <h1>{{ personform.name || '未知用户' }}</h1>
           <div class="user-meta">
             <el-tag size="medium">{{ getRoleName }}</el-tag>
-            <el-tag 
-              :type="activationIn ? 'success' : 'warning'" 
-              effect="dark" 
+            <el-tag
+              :type="activationIn ? 'success' : 'warning'"
+              effect="dark"
               size="medium"
               class="status-tag"
             >
@@ -42,16 +42,16 @@
       <el-card class="info-card">
         <div slot="header" class="card-header">
           <span>基本信息</span>
-          <el-button 
-            type="text" 
+          <el-button
+            type="text"
             icon="el-icon-edit"
-            @click="startEdit" 
+            @click="startEdit"
             v-if="!isEditing"
           >
             编辑资料
           </el-button>
         </div>
-        
+
         <el-form
           ref="personform"
           :model="personform"
@@ -62,12 +62,12 @@
           <el-row :gutter="20">
             <el-col :span="12">
               <el-form-item label="账号">
-                <el-input v-model="personform.id" disabled></el-input>
+                <el-input v-model="personform.id" disabled/>
               </el-form-item>
             </el-col>
             <el-col :span="12">
               <el-form-item label="姓名">
-                <el-input v-model="personform.name"></el-input>
+                <el-input v-model="personform.name"/>
               </el-form-item>
             </el-col>
           </el-row>
@@ -80,7 +80,7 @@
                   type="password"
                   placeholder="输入新密码"
                   show-password
-                ></el-input>
+                />
               </el-form-item>
             </el-col>
             <el-col :span="12">
@@ -90,7 +90,7 @@
                   type="password"
                   placeholder="确认新密码"
                   show-password
-                ></el-input>
+                />
               </el-form-item>
             </el-col>
           </el-row>
@@ -111,7 +111,7 @@
                   type="date"
                   placeholder="选择日期"
                   style="width: 100%"
-                ></el-date-picker>
+                />
               </el-form-item>
             </el-col>
           </el-row>
@@ -119,18 +119,18 @@
           <el-row :gutter="20">
             <el-col :span="12">
               <el-form-item label="邮箱" prop="email">
-                <el-input v-model="personform.email" placeholder="请输入邮箱"></el-input>
+                <el-input v-model="personform.email" placeholder="请输入邮箱"/>
               </el-form-item>
             </el-col>
             <el-col :span="12">
               <el-form-item label="手机号" prop="phone">
-                <el-input v-model="personform.phone" placeholder="请输入手机号"></el-input>
+                <el-input v-model="personform.phone" placeholder="请输入手机号"/>
               </el-form-item>
             </el-col>
           </el-row>
 
           <el-form-item label="地址">
-            <el-input v-model="personform.address" placeholder="请输入地址"></el-input>
+            <el-input v-model="personform.address" placeholder="请输入地址"/>
           </el-form-item>
 
           <el-form-item v-if="isEditing" class="form-actions">
@@ -144,166 +144,167 @@
 </template>
 
 <script>
-import { getAdminByRoleId, updataAdmin } from "@/api/admin";
-import { getTeacherByRoleId, updatateacher } from "@/api/teacher";
-import { updataUser } from "@/api/user";
-import moment from "moment";
+  import { getAdminByRoleId, updataAdmin } from '@/api/admin'
+  import { getTeacherByRoleId, updatateacher } from '@/api/teacher'
+  import { updataUser } from '@/api/user'
+  import { formatDate, addTime } from '@/utils/dateUtils'
+  import { getUser } from '@/utils/storage'
+  import logger from '@/utils/logger'
 
-export default {
-  name: "Person",
-  computed: {
-    getRoleName() {
-      switch (this.user.roleName) {
+  export default {
+    name: 'Person',
+    computed: {
+      getRoleName() {
+        switch (this.user.roleName) {
         case 1:
-          return '系统管理员';
+          return '系统管理员'
         case 2:
-          return '管理员';
+          return '管理员'
         case 3:
-          return '教师';
+          return '教师'
         default:
-          return '未知角色';
-      }
-    }
-  },
-  data() {
-    const validatePass = (rule, value, callback) => {
-      if (value === '') {
-        callback();
-      } else if (value.length < 6) {
-        callback(new Error('密码长度不能小于6位'));
-      } else {
-        if (this.confirmPassword !== '') {
-          this.$refs.personform.validateField('confirmPassword');
+          return '未知角色'
         }
-        callback();
       }
-    };
-    const validatePass2 = (rule, value, callback) => {
-      if (value === '') {
-        callback();
-      } else if (value !== this.personform.password) {
-        callback(new Error('两次输入密码不一致!'));
-      } else {
-        callback();
+    },
+    data() {
+      const validatePass = (rule, value, callback) => {
+        if (value === '') {
+          callback()
+        } else if (value.length < 6) {
+          callback(new Error('密码长度不能小于6位'))
+        } else {
+          if (this.confirmPassword !== '') {
+            this.$refs.personform.validateField('confirmPassword')
+          }
+          callback()
+        }
       }
-    };
-    return {
-      defaultAvatar: "http://localhost:9001/sms/file/9df4588dcb844f63b657dd6b95f9379a.jpg",
-      isEditing: false,
-      confirmPassword: '',
-      rules: {
-        password: [{ validator: validatePass, trigger: 'blur' }],
-        confirmPassword: [{ validator: validatePass2, trigger: 'blur' }]
-      },
-      personform: {
-        id: "",
-        name: "",
-        password: "",
-        gender: "",
-        birthday: "",
-        phone: "",
-        address: "",
-        email: "",
-        activation: 0,
-      },
-      userform: {
-        username: "",
-        password: "",
-        activation: 0,
-        roleId: "",
-        roleName: 0,
-        avatar: "",
-      },
-      activationIn: false,
-      user: localStorage.getItem("user")
-        ? JSON.parse(localStorage.getItem("user"))
-        : {},
-    };
-  },
-  created() {
-    this.getPerson();
-  },
-  methods: {
-    startEdit() {
-      this.isEditing = true;
+      const validatePass2 = (rule, value, callback) => {
+        if (value === '') {
+          callback()
+        } else if (value !== this.personform.password) {
+          callback(new Error('两次输入密码不一致!'))
+        } else {
+          callback()
+        }
+      }
+      return {
+        defaultAvatar: 'http://localhost:9001/sms/file/9df4588dcb844f63b657dd6b95f9379a.jpg',
+        isEditing: false,
+        confirmPassword: '',
+        rules: {
+          password: [{ validator: validatePass, trigger: 'blur' }],
+          confirmPassword: [{ validator: validatePass2, trigger: 'blur' }]
+        },
+        personform: {
+          id: '',
+          name: '',
+          password: '',
+          gender: '',
+          birthday: '',
+          phone: '',
+          address: '',
+          email: '',
+          activation: 0
+        },
+        userform: {
+          username: '',
+          password: '',
+          activation: 0,
+          roleId: '',
+          roleName: 0,
+          avatar: ''
+        },
+        activationIn: false,
+        user: {}
+      }
     },
-    cancelEdit() {
-      this.isEditing = false;
-      this.getPerson();
+    created() {
+      this.user = getUser() || {}
+      this.getPerson()
     },
-    async getPerson() {
-      var res;
-      switch (this.user.roleName) {
+    methods: {
+      startEdit() {
+        this.isEditing = true
+      },
+      cancelEdit() {
+        this.isEditing = false
+        this.getPerson()
+      },
+      async getPerson() {
+        let res
+        switch (this.user.roleName) {
         case 1:
         case 2:
-          res = await getAdminByRoleId(this.user.roleId);
-          break;
+          res = await getAdminByRoleId(this.user.roleId)
+          break
         case 3:
-          res = await getTeacherByRoleId(this.user.roleId);
-          break;
-      }
-      if (res.code == 200) {
-        this.personform = res.data;
-        this.userform.avatar = this.user.avatar;
-        this.activationIn = this.user.activation == 1;
-      }
-      this.refreshHeader();
-    },
-    async personsubmit() {
-      try {
-        await this.$refs.personform.validate();
-        
-        if (this.personform.password && this.personform.password !== this.confirmPassword) {
-          this.$message.error('两次输入的密码不一致');
-          return;
+          res = await getTeacherByRoleId(this.user.roleId)
+          break
         }
+        if (res.code == 200) {
+          this.personform = res.data
+          this.userform.avatar = this.user.avatar
+          this.activationIn = this.user.activation == 1
+        }
+        this.refreshHeader()
+      },
+      async personsubmit() {
+        try {
+          await this.$refs.personform.validate()
 
-        this.userform.username = this.personform.id;
-        this.userform.password = this.personform.password;
-        this.userform.activation = 1;
-        this.userform.roleId = this.user.roleId;
-        this.userform.roleName = this.user.roleName;
-        this.personform.birthday = moment(this.personform.birthday).add(1, "day");
-        
-        var res;
-        switch (this.userform.roleName) {
+          if (this.personform.password && this.personform.password !== this.confirmPassword) {
+            this.$message.error('两次输入的密码不一致')
+            return
+          }
+
+          this.userform.username = this.personform.id
+          this.userform.password = this.personform.password
+          this.userform.activation = 1
+          this.userform.roleId = this.user.roleId
+          this.userform.roleName = this.user.roleName
+          this.personform.birthday = formatDate(addTime(this.personform.birthday, 1, 'day'), 'YYYY-MM-DD')
+
+          let res
+          switch (this.userform.roleName) {
           case 1:
           case 2:
-            res = await updataAdmin(this.personform);
-            break;
+            res = await updataAdmin(this.personform)
+            break
           case 3:
-            res = await updatateacher(this.personform);
-            break;
-        }
-
-        if (res.code == 200) {
-          const res1 = await updataUser(this.userform);
-          if (res1.code == 200) {
-            this.$message.success("修改成功");
-            this.isEditing = false;
-            this.confirmPassword = '';
-          } else {
-            this.$message.error("修改失败");
+            res = await updatateacher(this.personform)
+            break
           }
+
+          if (res.code == 200) {
+            const res1 = await updataUser(this.userform)
+            if (res1.code == 200) {
+              this.$message.success('修改成功')
+              this.isEditing = false
+              this.confirmPassword = ''
+            } else {
+              this.$message.error('修改失败')
+            }
+          }
+          this.getPerson()
+        } catch (error) {
+          logger.error('表单验证失败', error)
         }
-        this.getPerson();
-      } catch (error) {
-        console.error('表单验证失败:', error);
+      },
+      async updataAvatar(val) {
+        if (val.code == 200) {
+          this.userform.avatar = val.data
+          this.user.avatar = val.data
+          localStorage.setItem('user', JSON.stringify(this.user))
+          this.$message.success('头像更新成功')
+        }
+      },
+      refreshHeader() {
+        this.$emit('refreshHeader')
       }
-    },
-    async updataAvatar(val) {
-      if (val.code == 200) {
-        this.userform.avatar = val.data;
-        this.user.avatar = val.data;
-        localStorage.setItem("user", JSON.stringify(this.user));
-        this.$message.success("头像更新成功");
-      }
-    },
-    refreshHeader() {
-      this.$emit('refreshHeader');
     }
-  },
-};
+  }
 </script>
 
 <style scoped>
