@@ -563,7 +563,7 @@
         if (res.code == 200) {
           this.tableData = res.data.records
           this.total = res.data.total
-          this.tableData.forEach((item, index) => {
+          this.tableData.forEach((item) => {
             this.getactive(item)
           })
         }

@@ -116,15 +116,27 @@
 
     <!-- 表格内容 -->
     <div class="content-container">
+      <!-- 空状态 -->
+      <EmptyState
+        v-if="tableData.length === 0 && !loading"
+        description="暂无管理员数据，试试调整搜索条件或添加新管理员"
+        :show-reset="true"
+        @reset="reset"
+      />
+
       <!-- 原有的el-table等内容 -->
-      <el-row>
+      <el-row v-else :gutter="20" v-loading="loading">
         <el-col
-          :span="4"
-          v-for="(item, index) in tableData"
-          :key="index"
-          :offset="index % 5 == 0 ? 0 : 1"
+          :xs="24"
+          :sm="12"
+          :md="8"
+          :lg="6"
+          :xl="4"
+          v-for="item in tableData"
+          :key="item.id"
+          style="margin-bottom: 20px"
         >
-          <el-card :body-style="{ padding: '0px' }" shadow="hover">
+          <el-card :body-style="{ padding: '0px' }" shadow="hover" class="admin-card">
             <el-checkbox
               id="myCheckbox"
               v-model="selectedId"
@@ -393,8 +405,13 @@
     getGradeByclassId
   } from '@/api/class'
   import { getUserPermission } from '@/api/userpermission'
+  import EmptyState from '@/components/EmptyState'
+
   export default {
     name: 'Admin',
+    components: {
+      EmptyState
+    },
     data() {
       const searchOptions = [
         '管理员ID',
@@ -406,6 +423,7 @@
         '地址'
       ]
       return {
+        loading: false,
         defaultAvatar:
           'http://localhost:9001/sms/file/9df4588dcb844f63b657dd6b95f9379a.jpg',
         tableData: [],
@@ -453,6 +471,7 @@
     methods: {
       // 获取用户数据
       async load() {
+        this.loading = true
         this.tableData = []
         //请求分页查询数据
         const params = {
@@ -460,13 +479,19 @@
           pageSize: this.pageSize,
           searchString: this.searchString
         }
-        const res = await getAdminPage(params)
-        if (res.code == 200) {
-          this.tableData = res.data.records
-          this.total = res.data.total
-          this.tableData.forEach((item, index) => {
-            this.getactive(item)
-          })
+        try {
+          const res = await getAdminPage(params)
+          if (res.code == 200) {
+            this.tableData = res.data.records
+            this.total = res.data.total
+            this.tableData.forEach((item) => {
+              this.getactive(item)
+            })
+          }
+        } catch (error) {
+          this.$message.error('获取数据失败')
+        } finally {
+          this.loading = false
         }
       },
       //获取权限列表
@@ -772,161 +797,207 @@
   }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+@import '@/styles/variables.scss';
+@import '@/styles/mixins.scss';
+
 .bottom_clearfix {
-  display: flex;
+  @include flex-between;
   position: absolute;
   bottom: 0;
   right: 0;
-  padding: 10px;
+  padding: $spacing-md;
 }
+
 .teaAvatar {
-  width: 280px;
-  height: 240px;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
 }
+
 .page-container {
-  padding: 20px;
-  background: #f0f2f5;
+  @include page-container;
 }
 
 .search-container {
-  background: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%);
-  border-radius: 12px;
-  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.08);
-  padding: 24px;
-  margin-bottom: 24px;
-  transition: all 0.3s ease;
-}
+  @include search-container;
+  background: linear-gradient(135deg, $bg-color 0%, $bg-page 100%);
+  transition: all $transition-base $ease-out;
 
-.search-container:hover {
-  box-shadow: 0 6px 24px 0 rgba(0, 0, 0, 0.12);
-  transform: translateY(-2px);
+  &:hover {
+    box-shadow: $shadow-lg;
+    transform: translateY(-2px);
+  }
+
+  @include mobile {
+    padding: $spacing-md;
+  }
 }
 
 .search-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  @include flex-column;
+  gap: $spacing-lg;
 }
 
 .search-conditions {
-  border-bottom: 2px dashed #e6e8eb;
-  padding-bottom: 20px;
+  border-bottom: 2px dashed $border-lighter;
+  padding-bottom: $spacing-lg;
 }
 
 .search-inputs {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: $spacing-md;
+
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
 }
 
 .search-item {
   flex: 1;
   min-width: 200px;
   max-width: 300px;
+
+  @include mobile {
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
+
+.search-buttons {
+  @include flex-between;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+
+  @include mobile {
+    flex-direction: column;
+    width: 100%;
+
+    .el-button {
+      width: 100%;
+    }
+  }
 }
 
 .function-buttons {
   display: flex;
-  gap: 10px;
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid #e4e7ed;
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-lg;
+  border-top: 1px solid $border-light;
+  flex-wrap: wrap;
+
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-sm;
+
+    .el-button {
+      width: 100%;
+      margin: 0 !important;
+    }
+  }
+}
+
+.content-container {
+  min-height: 400px;
+}
+
+.admin-card {
+  @include card-base;
+  @include card-hover;
+  transition: all $transition-base $ease-out;
+  height: 100%;
+
+  .teaAvatar {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+
+    @include mobile {
+      height: 180px;
+    }
+  }
+
+  .bottom_clearfix {
+    @include flex-between;
+    margin-top: $spacing-md;
+    position: relative;
+  }
 }
 
 /* Element UI 组件样式覆盖 */
 .el-button {
-  border-radius: 8px;
-  padding: 10px 20px;
-  transition: all 0.3s ease;
+  @include button-base;
 
   &:not(.el-button--text) {
-    box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: $shadow-sm;
 
     &:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15);
+      box-shadow: $shadow-md;
     }
   }
 }
 
 .el-button--primary {
-  background: linear-gradient(135deg, #409eff 0%, #3a8ee6 100%);
+  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
   border: none;
 
   &:hover {
-    background: linear-gradient(135deg, #66b1ff 0%, #409eff 100%);
+    background: linear-gradient(135deg, $primary-light 0%, $primary-color 100%);
   }
 }
 
 .el-button--danger {
-  background: linear-gradient(135deg, #f56c6c 0%, #e64242 100%);
+  background: linear-gradient(135deg, $danger-color 0%, darken($danger-color, 10%) 100%);
   border: none;
 
   &:hover {
-    background: linear-gradient(135deg, #f78989 0%, #f56c6c 100%);
+    background: linear-gradient(135deg, lighten($danger-color, 5%) 0%, $danger-color 100%);
   }
 }
 
 .el-button--success {
-  background: linear-gradient(135deg, #67c23a 0%, #529b2e 100%);
+  background: linear-gradient(135deg, $success-color 0%, darken($success-color, 10%) 100%);
   border: none;
 
   &:hover {
-    background: linear-gradient(135deg, #85ce61 0%, #67c23a 100%);
+    background: linear-gradient(135deg, lighten($success-color, 5%) 0%, $success-color 100%);
   }
 }
 
 .el-button--warning {
-  background: linear-gradient(135deg, #e6a23c 0%, #c67605 100%);
+  background: linear-gradient(135deg, $warning-color 0%, darken($warning-color, 10%) 100%);
   border: none;
 
   &:hover {
-    background: linear-gradient(135deg, #ebb563 0%, #e6a23c 100%);
+    background: linear-gradient(135deg, lighten($warning-color, 5%) 0%, $warning-color 100%);
   }
 }
 
 .el-table {
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.08);
-  margin-top: 20px;
-
-  .el-table__header-wrapper {
-    th {
-      background: #f5f7fa;
-      color: #606266;
-      font-weight: 600;
-    }
-  }
-
-  .el-table__row {
-    transition: all 0.3s ease;
-
-    &:hover {
-      background-color: #f5f7fa !important;
-      transform: scale(1.001);
-    }
-  }
+  @include table-base;
+  margin-top: $spacing-lg;
 }
 
 .el-dialog {
-  border-radius: 16px;
+  border-radius: $border-radius-xl;
   overflow: hidden;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  box-shadow: $shadow-xl;
 
   .el-dialog__header {
-    background: linear-gradient(135deg, #409eff 0%, #3a8ee6 100%);
-    padding: 20px;
+    background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+    padding: $spacing-lg;
     margin: 0;
 
     .el-dialog__title {
       color: white;
-      font-weight: 600;
+      font-weight: $font-weight-bold;
     }
 
     .el-dialog__headerbtn {
-      top: 20px;
+      top: $spacing-lg;
 
       .el-dialog__close {
         color: white;
@@ -935,20 +1006,20 @@
   }
 
   .el-dialog__body {
-    padding: 30px;
+    padding: $spacing-xl;
   }
 }
 
 .el-form-item {
-  margin-bottom: 24px;
+  margin-bottom: $spacing-lg;
 
   .el-form-item__label {
-    font-weight: 500;
+    font-weight: $font-weight-medium;
   }
 
   .el-form-item__content {
     .el-input__inner {
-      border-radius: 8px;
+      @include input-base;
     }
   }
 }

@@ -1,0 +1,218 @@
+/**
+ * 样式混合器
+ * 提供常用的样式混合函数
+ */
+
+@import './variables.scss';
+
+// ========== 响应式混合器 ==========
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == xs {
+    @media (max-width: #{$breakpoint-sm - 1px}) {
+      @content;
+    }
+  } @else if $breakpoint == sm {
+    @media (min-width: #{$breakpoint-sm}) and (max-width: #{$breakpoint-md - 1px}) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: #{$breakpoint-md}) and (max-width: #{$breakpoint-lg - 1px}) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: #{$breakpoint-lg}) and (max-width: #{$breakpoint-xl - 1px}) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (min-width: #{$breakpoint-xl}) {
+      @content;
+    }
+  }
+}
+
+// 移动端
+@mixin mobile {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    @content;
+  }
+}
+
+// 平板及以上
+@mixin tablet-up {
+  @media (min-width: #{$breakpoint-sm}) {
+    @content;
+  }
+}
+
+// 桌面及以上
+@mixin desktop {
+  @media (min-width: #{$breakpoint-md}) {
+    @content;
+  }
+}
+
+// ========== 布局混合器 ==========
+// 弹性布局居中
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 弹性布局两端对齐
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// 弹性布局垂直排列
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// ========== 文本混合器 ==========
+// 文本省略（单行）
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 文本省略（多行）
+@mixin text-ellipsis-multi($lines: 2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ========== 卡片混合器 ==========
+// 基础卡片样式
+@mixin card-base {
+  background: $bg-color;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm;
+  transition: all $transition-base $ease-out;
+}
+
+// 卡片hover效果
+@mixin card-hover {
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+}
+
+// ========== 按钮混合器 ==========
+// 按钮基础样式
+@mixin button-base {
+  border-radius: $border-radius-md;
+  font-weight: $font-weight-medium;
+  transition: all $transition-base $ease-out;
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-sm;
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ========== 输入框混合器 ==========
+// 输入框基础样式
+@mixin input-base {
+  border-radius: $border-radius-md;
+  transition: all $transition-base $ease-out;
+  
+  &:focus {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+  }
+}
+
+// ========== 表格混合器 ==========
+// 表格基础样式
+@mixin table-base {
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+  
+  .el-table__header-wrapper {
+    th {
+      background: $bg-hover;
+      color: $text-regular;
+      font-weight: $font-weight-bold;
+    }
+  }
+  
+  .el-table__row {
+    transition: all $transition-base $ease-out;
+    
+    &:hover {
+      background-color: $bg-hover !important;
+    }
+  }
+}
+
+// ========== 过渡动画混合器 ==========
+// 淡入淡出
+@mixin fade-transition {
+  transition: opacity $transition-base $ease-out;
+}
+
+// 滑动过渡
+@mixin slide-transition {
+  transition: transform $transition-base $ease-out, opacity $transition-base $ease-out;
+}
+
+// ========== 清除浮动 ==========
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+// ========== 滚动条样式 ==========
+@mixin scrollbar($width: 8px, $track-color: transparent, $thumb-color: rgba(0, 0, 0, 0.2)) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-color;
+    border-radius: $border-radius-round;
+    
+    &:hover {
+      background: rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+// ========== 页面容器 ==========
+@mixin page-container {
+  padding: $spacing-lg;
+  min-height: calc(100vh - #{$header-height} - #{$spacing-lg * 2});
+  background: $bg-page;
+}
+
+// ========== 搜索容器 ==========
+@mixin search-container {
+  background: $bg-color;
+  padding: $spacing-lg;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm;
+  margin-bottom: $spacing-lg;
+}
+

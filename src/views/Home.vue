@@ -108,112 +108,158 @@
 </script>
 
 <style lang="scss" scoped>
+@import '@/styles/variables.scss';
+@import '@/styles/mixins.scss';
+
 .home-container {
-  padding: 20px;
+  @include page-container;
   background: linear-gradient(135deg, #f0f7ff 0%, #fff 100%);
-  min-height: calc(100vh - 60px);
+
+  @include mobile {
+    padding: $spacing-md;
+  }
 }
 
 .welcome-section {
   text-align: center;
-  margin-bottom: 40px;
-  padding: 40px 0;
+  margin-bottom: $spacing-xl;
+  padding: $spacing-xl 0;
+
+  @include mobile {
+    padding: $spacing-lg 0;
+    margin-bottom: $spacing-lg;
+  }
 
   .welcome-title {
-    font-size: 36px;
-    color: #2c3e50;
-    margin-bottom: 16px;
-    font-weight: 600;
-    background: linear-gradient(to right, #1890ff, #36b9fd);
+    font-size: $font-size-title;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+    font-weight: $font-weight-bold;
+    background: linear-gradient(to right, $primary-color, #36b9fd);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+
+    @include mobile {
+      font-size: $font-size-xxl;
+    }
   }
 
   .welcome-subtitle {
-    font-size: 18px;
-    color: #666;
+    font-size: $font-size-lg;
+    color: $text-secondary;
     margin: 0;
+
+    @include mobile {
+      font-size: $font-size-md;
+    }
   }
 }
 
 .video-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 40px;
-  padding: 20px;
+  @include flex-center;
+  margin-bottom: $spacing-xl;
+  padding: $spacing-lg;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+
+  @include mobile {
+    flex-direction: column;
+    padding: $spacing-md;
+    margin-bottom: $spacing-lg;
+  }
 
   .carousel-container {
     width: 800px;
-    margin: 0 20px;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    margin: 0 $spacing-lg;
+    background: $bg-color;
+    border-radius: $border-radius-md;
+    box-shadow: $shadow-md;
     overflow: hidden;
+
+    @include tablet-up {
+      width: 90%;
+    }
+
+    @include mobile {
+      width: 100%;
+      margin: 0;
+    }
   }
 
   .video-wrapper {
-    padding: 20px;
+    padding: $spacing-lg;
+
+    @include mobile {
+      padding: $spacing-md;
+    }
 
     .video-player {
       width: 100%;
-      border-radius: 4px;
+      border-radius: $border-radius-sm;
     }
   }
-}
 
-.nav-button {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  font-size: 16px;
+  .nav-button {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: all $transition-base $ease-out;
 
-  &:hover {
-    transform: scale(1.1);
-  }
+    &:hover {
+      transform: scale(1.1);
+      box-shadow: $shadow-sm;
+    }
 
-  &.prev-button {
-    margin-right: 10px;
-  }
-
-  &.next-button {
-    margin-left: 10px;
+    @include mobile {
+      display: none; // 移动端隐藏导航按钮，使用轮播本身的导航
+    }
   }
 }
 
 .features-section {
-  padding: 40px 0;
+  padding: $spacing-xl 0;
+
+  @include mobile {
+    padding: $spacing-lg 0;
+  }
 
   .feature-card {
-    background: #fff;
-    padding: 30px;
-    border-radius: 8px;
+    @include card-base;
+    @include card-hover;
+    padding: $spacing-xl;
     text-align: center;
-    transition: all 0.3s;
     height: 100%;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 
-    &:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    @include mobile {
+      padding: $spacing-lg;
+      margin-bottom: $spacing-md;
     }
 
     .feature-icon {
       font-size: 48px;
-      color: #1890ff;
-      margin-bottom: 20px;
+      color: $primary-color;
+      margin-bottom: $spacing-lg;
+      transition: transform $transition-base $ease-out;
+    }
+
+    &:hover .feature-icon {
+      transform: scale(1.1);
     }
 
     h3 {
-      font-size: 20px;
-      color: #2c3e50;
-      margin-bottom: 10px;
+      font-size: $font-size-xl;
+      color: $text-primary;
+      margin-bottom: $spacing-md;
+      font-weight: $font-weight-bold;
     }
 
     p {
-      color: #666;
+      color: $text-secondary;
       margin: 0;
-      line-height: 1.6;
+      line-height: $line-height-md;
     }
   }
 }

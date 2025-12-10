@@ -113,10 +113,70 @@ const routes = [
         path:'ai_tutoring_management',
         name:'AI辅导管理',
         component:()=>import('../views/AiTutoring/AiTutoringManagement.vue')
-      },{
+      }, {
         path:'ai_tutoring_detail/:id',
         name:'AiTutoringDetail',
         component:()=>import('../views/AiTutoring/AiTutoringDetail.vue')
+      },{
+        path:'ai_comment_generation',
+        name:'AI学生评语生成',
+        component:()=>import('../views/TeacherManagement/AICommentGeneration.vue')
+      },{
+        path:'ai_question_generation',
+        name:'AI智能出题',
+        component:()=>import('../views/TeacherManagement/AIQuestionGeneration.vue')
+      }, {
+        path:'ai_lesson_plan',
+        name:'AI教案生成',
+        component:()=>import('../views/TeacherManagement/AILessonPlan.vue')
+      },{
+        path:'ai_learning_path',
+        name:'AI学习路径规划',
+        component:()=>import('../views/LearningSuggestion/AILearningPath.vue')
+      },{
+        path:'ai_comprehensive_evaluation',
+        name:'AI综合素质评价',
+        component:()=>import('../views/ScoreAnalysis/AIComprehensiveEvaluation.vue')
+      },{
+        path:'ai_courseware_generator',
+        name:'AI课件生成',
+        component:()=>import('../views/TeacherManagement/AICoursewareGenerator.vue')
+      },{
+        path:'ai_score_prediction',
+        name:'AI成绩预测',
+        component:()=>import('../views/ScoreAnalysis/AIScorePrediction.vue')
+      }, {
+        path:'ai_class_insights',
+        name:'AI班级洞察',
+        component:()=>import('../views/AdminManagement/AIClassInsights.vue')
+      },{
+        path:'ai_exam_review',
+        name:'AI考前复习建议',
+        component:()=>import('../views/LearningSuggestion/AIExamReviewPlan.vue')
+      },{
+        path:'ai_goal_setting',
+        name:'AI学习目标设定',
+        component:()=>import('../views/LearningSuggestion/AIGoalSetting.vue')
+      },{
+        path:'ai_classroom_questions',
+        name:'AI课堂互动问题',
+        component:()=>import('../views/TeacherManagement/AIClassroomQuestions.vue')
+      },{
+        path:'ai_grading',
+        name:'AI作业批改助手',
+        component:()=>import('../views/TeacherManagement/AIGrading.vue')
+      },{
+        path:'ai_writing_assistant',
+        name:'AI写作助手',
+        component:()=>import('../views/AiTutoring/AIWritingAssistant.vue')
+      }, {
+        path:'ai_parent_communication',
+        name:'AI家校沟通助手',
+        component:()=>import('../views/TeacherManagement/AIParentCommunication.vue')
+      },{
+        path:'ai_resource_recommend',
+        name:'AI学习资源推荐',
+        component:()=>import('../views/LearningResource/AIResourceRecommend.vue')
       }
 
     ]

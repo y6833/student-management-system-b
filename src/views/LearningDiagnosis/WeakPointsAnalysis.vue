@@ -32,7 +32,15 @@
         <el-card class="weak-points-card">
           <div slot="header" class="clearfix">
             <span>薄弱环节分析</span>
-            <el-button style="float: right; padding: 3px 0" type="text" @click="generateSuggestions">生成学习建议</el-button>
+            <div style="float: right;">
+              <el-button style="padding: 3px 0"
+                         type="text"
+                         @click="handleAIAnalysis"
+                         :loading="aiAnalyzing">
+                <i class="el-icon-magic-stick"></i> AI错题分析
+              </el-button>
+              <el-button style="padding: 3px 0; margin-left: 8px;" type="text" @click="generateSuggestions">生成学习建议</el-button>
+            </div>
           </div>
           <el-table :data="weakPointsData" border style="width: 100%">
             <el-table-column prop="knowledgeName" label="知识点" width="180"/>
@@ -123,6 +131,27 @@
         </el-table-column>
       </el-table>
     </el-card>
+
+    <!-- AI错题分析对话框 -->
+    <el-dialog
+      title="AI 错题智能分析报告"
+      :visible.sync="aiAnalysisDialogVisible"
+      width="900px"
+      :close-on-click-modal="false"
+    >
+      <div v-loading="aiAnalyzing" class="ai-analysis-content">
+        <div v-if="aiAnalysisResult" v-html="formatAIAnalysis(aiAnalysisResult)" class="analysis-text"></div>
+        <div v-else>
+          <el-empty description="暂无分析结果" />
+        </div>
+      </div>
+      <div slot="footer">
+        <el-button @click="aiAnalysisDialogVisible = false">关闭</el-button>
+        <el-button type="primary" @click="handleExportAnalysis" :disabled="!aiAnalysisResult">
+          <i class="el-icon-download"></i> 导出分析报告
+        </el-button>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -132,6 +161,7 @@
   import { generateLearningSuggestions } from '@/api/learningSuggestion'
   import { getStudentList } from '@/api/student'
   import { getCourseList } from '@/api/course'
+  import aiUtils from '@/utils/aiUtils'
   import logger from '@/utils/logger'
 
   export default {
@@ -148,6 +178,9 @@
         abilityData: null,
         learningStatusData: null,
         recommendedExercisesData: [],
+        aiAnalyzing: false,
+        aiAnalysisResult: null,
+        aiAnalysisDialogVisible: false,
         abilityChartInstance: null
       }
     },
@@ -457,6 +490,84 @@
       startExercise(exercise) {
         this.$message.info(`开始练习: ${exercise.title}`)
       // 这里可以跳转到练习页面或者打开练习对话框
+      },
+
+      // AI错题分析
+      async handleAIAnalysis() {
+        if (!this.filterForm.studentId || !this.filterForm.subjectId) {
+          this.$message.warning('请先选择学生和学科')
+          return
+        }
+
+        if (this.weakPointsData.length === 0) {
+          this.$message.warning('暂无错题数据，请先查询')
+          return
+        }
+
+        this.aiAnalyzing = true
+        try {
+          // 构造错题数据
+          const errorQuestions = this.weakPointsData.map(item => ({
+            question: item.knowledgeName || '未提供题目',
+            correctAnswer: '正确答案需根据实际情况提供',
+            studentAnswer: '学生答案需根据实际情况提供',
+            knowledgePoint: item.knowledgeName,
+            masteryLevel: item.masteryLevel
+          }))
+
+          // 获取学科名称
+          const subject = this.subjectOptions.find(s => s.id === this.filterForm.subjectId)
+          const subjectName = subject ? subject.name : ''
+
+          const errorData = {
+            questions: errorQuestions,
+            studentId: this.filterForm.studentId,
+            subject: subjectName
+          }
+
+          // 调用AI分析
+          const analysisResult = await aiUtils.analyzeErrorQuestions(errorData)
+          this.aiAnalysisResult = analysisResult
+          this.aiAnalysisDialogVisible = true
+        } catch (error) {
+          logger.error('AI错题分析失败', error)
+          this.$message.error('AI分析失败：' + (error.message || '未知错误'))
+        } finally {
+          this.aiAnalyzing = false
+        }
+      },
+
+      // 格式化AI分析结果
+      formatAIAnalysis(text) {
+        if (!text) return ''
+        // 将换行转换为HTML换行，保留格式
+        return text.replace(/\n/g, '<br>')
+      },
+
+      // 导出分析报告
+      handleExportAnalysis() {
+        if (!this.aiAnalysisResult) return
+
+        let content = 'AI 错题智能分析报告\n'
+        content += `学生ID：${this.filterForm.studentId}\n`
+        const subject = this.subjectOptions.find(s => s.id === this.filterForm.subjectId)
+        content += `学科：${subject ? subject.name : ''}\n`
+        content += `生成时间：${new Date().toLocaleString('zh-CN')}\n`
+        content += `\n${'='.repeat(50)}\n\n`
+        content += this.aiAnalysisResult
+
+        // 创建下载链接
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
+        const url = window.URL.createObjectURL(blob)
+        const link = document.createElement('a')
+        link.href = url
+        link.download = `AI错题分析报告_${Date.now()}.txt`
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+        window.URL.revokeObjectURL(url)
+
+        this.$message.success('分析报告已导出')
       }
     }
   }
@@ -501,5 +612,18 @@
   font-size: 24px;
   color: #409EFF;
   margin-top: 20px;
+}
+
+.ai-analysis-content {
+  min-height: 200px;
+  max-height: 600px;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.analysis-text {
+  line-height: 1.8;
+  color: #303133;
+  white-space: pre-wrap;
 }
 </style>
